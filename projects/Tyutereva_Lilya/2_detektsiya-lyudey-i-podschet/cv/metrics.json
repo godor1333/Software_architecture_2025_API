@@ -1,0 +1,29 @@
+{
+  "frames_evaluated": 40,
+  "ground_truth_entered": 3,
+  "ground_truth_exited": 1,
+  "baseline": {
+    "strategy": "MOG2 Background Subtraction (Baseline)",
+    "precision": 0.3419,
+    "recall": 0.4,
+    "f1": 0.3687,
+    "avg_latency_ms": 14.3,
+    "fps": 69.9,
+    "counted_entered": 4,
+    "counted_exited": 1,
+    "final_occupancy": 3,
+    "counting_mae": 0.5
+  },
+  "main_model": {
+    "strategy": "YOLOv8 + CentroidIoU Tracker",
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "avg_latency_ms": 6.72,
+    "fps": 148.8,
+    "counted_entered": 3,
+    "counted_exited": 1,
+    "final_occupancy": 2,
+    "counting_mae": 0.0
+  }
+}
