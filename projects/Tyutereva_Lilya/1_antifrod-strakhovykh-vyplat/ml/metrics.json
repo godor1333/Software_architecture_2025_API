@@ -1,0 +1,27 @@
+{
+  "dataset_size": 16000,
+  "fraud_share": 0.1337,
+  "main_model_name": "HistGradientBoosting (LightGBM-compatible)",
+  "baseline": {
+    "model": "LogisticRegression",
+    "roc_auc": 0.9909,
+    "pr_auc": 0.9623,
+    "f1": 0.903,
+    "precision": 0.9486,
+    "recall": 0.8617
+  },
+  "main_model": {
+    "model": "HistGradientBoosting (LightGBM-compatible)",
+    "roc_auc": 0.9947,
+    "pr_auc": 0.9748,
+    "f1": 0.8867,
+    "precision": 0.8361,
+    "recall": 0.9439,
+    "confusion_matrix": {
+      "tn": 3366,
+      "fp": 99,
+      "fn": 30,
+      "tp": 505
+    }
+  }
+}
