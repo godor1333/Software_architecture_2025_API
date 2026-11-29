@@ -1,0 +1,22 @@
+{
+  "train_episodes": 2500,
+  "states_learned": 146,
+  "rl_q_learning": {
+    "success_rate": 1.0,
+    "avg_steps": 20.0,
+    "avg_reward": 34.5,
+    "avg_collisions": 0.0
+  },
+  "greedy_baseline": {
+    "success_rate": 0.0,
+    "avg_steps": 80.0,
+    "avg_reward": -222.5,
+    "avg_collisions": 78.0
+  },
+  "random_baseline": {
+    "success_rate": 0.0,
+    "avg_steps": 80.0,
+    "avg_reward": -81.78,
+    "avg_collisions": 21.68
+  }
+}
