@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, bgcolor=white, pad=0.3, nodesep=0.45, ranksep=0.7, labelloc=t];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#2b4a7a", fillcolor="#dce7f7", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=8, color="#555555"];
+label="C4 Level 2 — Containers: NewsNER";
+u [shape=box, style="rounded,filled", fillcolor="#08427b", fontcolor=white, label="Источник / клиент"];
+api [fillcolor="#438dd5", fontcolor=white, label="newsner-api\n[FastAPI]"];
+t1 [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="news.raw\n(key=article_id)"];
+ner [fillcolor="#438dd5", fontcolor=white, label="ner-worker x2\n[словарь + spaCy\n(+HF BERT), linking]"];
+t2 [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="news.entities"];
+idx [fillcolor="#438dd5", fontcolor=white, label="indexer\n[Observer]"];
+pg [shape=cylinder, fillcolor="#f5e6c8", color="#a07a2a", label="PostgreSQL\nentities, mentions,\ncooccurrence"];
+es [shape=cylinder, fillcolor="#f5e6c8", color="#a07a2a", label="Elasticsearch\nnews (russian)"];
+t3 [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="entities.trending"];
+dlq [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="*.dlq"];
+u -> api; api -> t1 [label="async"]; t1 -> ner; ner -> t2; t2 -> idx; idx -> pg; idx -> es; idx -> t3; api -> pg [label="карточки"]; api -> es [label="поиск"]; ner -> dlq [style=dashed];
+}
