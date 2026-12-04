@@ -1,0 +1,105 @@
+name: chatguard
+
+x-app: &app
+  build: .
+  image: chatguard:latest
+  environment:
+    KAFKA_BOOTSTRAP: kafka:9092
+    REDIS_URL: redis://redis:6379/0
+    DATABASE_URL: postgresql://cg:cg@postgres:5432/chatguard
+    ELASTIC_URL: http://elasticsearch:9200
+    TOX_MODEL: tfidf             # tfidf | hf
+    TORCH_THREADS: "1"
+    API_TOKEN: dev-token
+  depends_on:
+    kafka-init: { condition: service_completed_successfully }
+    redis: { condition: service_healthy }
+    postgres: { condition: service_healthy }
+    elasticsearch: { condition: service_healthy }
+  restart: unless-stopped
+
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    hostname: kafka
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 5s
+      retries: 30
+
+  kafka-init:
+    image: apache/kafka:3.8.0
+    depends_on: { kafka: { condition: service_healthy } }
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        K=/opt/kafka/bin/kafka-topics.sh; B=--bootstrap-server=kafka:9092
+        $$K $$B --create --if-not-exists --topic chat.messages --partitions 6 --config retention.ms=86400000
+        $$K $$B --create --if-not-exists --topic chat.delivered --partitions 6 --config retention.ms=86400000
+        $$K $$B --create --if-not-exists --topic moderation.events --partitions 3 --config retention.ms=2592000000
+        $$K $$B --create --if-not-exists --topic chat.messages.dlq --partitions 1
+        $$K $$B --list
+
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10 }
+
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: cg, POSTGRES_PASSWORD: cg, POSTGRES_DB: chatguard }
+    volumes: ["./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro", "pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U cg -d chatguard"], interval: 5s, retries: 10 }
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports: ["9200:9200"]
+    volumes: ["esdata:/usr/share/elasticsearch/data"]
+    healthcheck: { test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"], interval: 10s, retries: 30 }
+
+  api:
+    <<: *app
+    command: ["uvicorn", "services.api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 10s
+      retries: 30
+      start_period: 30s
+
+  moderation-worker:               # 3 consumer'а в группе moderation (6 партиций, ключ = channel_id)
+    <<: *app
+    command: ["python", "-m", "services.worker"]
+    deploy: { replicas: 3 }
+
+  replay:                          # docker compose --profile demo run --rm replay
+    <<: *app
+    profiles: ["demo"]
+    restart: "no"
+    command: ["python", "-m", "services.replay", "3000"]
+
+  tests:                           # docker compose --profile test run --rm tests
+    <<: *app
+    profiles: ["test"]
+    restart: "no"
+    environment: { PYTHONPATH: /app }
+    depends_on: []
+    command: ["python", "-m", "pytest", "-v", "tests"]
+
+volumes:
+  pgdata:
+  esdata:
