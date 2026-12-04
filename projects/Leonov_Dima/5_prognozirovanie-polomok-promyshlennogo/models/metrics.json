@@ -1,0 +1,61 @@
+{
+  "machines_train": 28,
+  "machines_test": 12,
+  "days": 75,
+  "windows_train": 298545,
+  "windows_test": 128040,
+  "positive_share": 0.0732,
+  "horizon_h": 24,
+  "features": [
+    "vib_mean_1h",
+    "vib_std_1h",
+    "vib_max_1h",
+    "vib_slope_6h",
+    "vib_per_load_1h",
+    "vib_vs_baseline",
+    "temp_mean_1h",
+    "temp_slope_6h",
+    "temp_vs_baseline",
+    "rpm_drop",
+    "current_mean_1h",
+    "current_vs_baseline",
+    "load_mean_1h",
+    "vib_p95_6h",
+    "spikes_1h",
+    "vib_6h_vs_baseline",
+    "vib_1h_vs_6h",
+    "temp_slope_1h"
+  ],
+  "models": {
+    "порог по вибрации (baseline)": {
+      "roc_auc": 0.8318,
+      "pr_auc": 0.6458,
+      "f1_at_thr": 0.6814,
+      "threshold": 0.5,
+      "failures": 62,
+      "caught_share": 0.694,
+      "median_lead_time_h": 9.9,
+      "false_alarms_per_machine_month": 0.7
+    },
+    "логистическая регрессия (baseline)": {
+      "roc_auc": 0.865,
+      "pr_auc": 0.713,
+      "f1_at_thr": 0.6838,
+      "threshold": 0.5,
+      "failures": 62,
+      "caught_share": 0.548,
+      "median_lead_time_h": 11.0,
+      "false_alarms_per_machine_month": 0.97
+    },
+    "XGBoost": {
+      "roc_auc": 0.8287,
+      "pr_auc": 0.71,
+      "f1_at_thr": 0.7224,
+      "threshold": 0.55,
+      "failures": 62,
+      "caught_share": 0.742,
+      "median_lead_time_h": 12.5,
+      "false_alarms_per_machine_month": 0.9
+    }
+  }
+}
