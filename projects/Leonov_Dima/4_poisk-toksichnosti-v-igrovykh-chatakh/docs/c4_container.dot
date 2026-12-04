@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, bgcolor=white, pad=0.3, nodesep=0.45, ranksep=0.7, labelloc=t];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#2b4a7a", fillcolor="#dce7f7", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=8, color="#555555"];
+label="C4 Level 2 — Containers: ChatGuard";
+game [fillcolor="#e8e8e8", color="#888888", label="Игровой сервер"];
+mod [shape=box, style="rounded,filled", fillcolor="#08427b", fontcolor=white, label="Модератор"];
+api [fillcolor="#438dd5", fontcolor=white, label="chatguard-api\n[FastAPI]"];
+t1 [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="chat.messages\n(key=channel_id)"];
+w [fillcolor="#438dd5", fontcolor=white, label="moderation-worker x3\n[CoR + TF-IDF/HF +\nCommand]"];
+redis [shape=cylinder, fillcolor="#f5e6c8", color="#a07a2a", label="Redis\nстрайки, муты"];
+t2 [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="chat.delivered"];
+t3 [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="moderation.events"];
+pg [shape=cylinder, fillcolor="#f5e6c8", color="#a07a2a", label="PostgreSQL\nmoderation_actions"];
+es [shape=cylinder, fillcolor="#f5e6c8", color="#a07a2a", label="Elasticsearch\nchat-messages"];
+dlq [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="chat.messages.dlq"];
+game -> api; api -> t1; t1 -> w; w -> redis; w -> t2; w -> t3; w -> pg [label="Observer"]; w -> es [label="Observer"]; t2 -> game; mod -> api; api -> pg; api -> es; api -> redis [label="undo"]; w -> dlq [style=dashed];
+}

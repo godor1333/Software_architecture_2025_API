@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, bgcolor=white, pad=0.3, nodesep=0.45, ranksep=0.7, labelloc=t];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#2b4a7a", fillcolor="#dce7f7", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=8, color="#555555"];
+label="C4 Level 1 — System Context: ChatGuard";
+game [fillcolor="#e8e8e8", color="#888888", label="Игровой сервер / чат\n[External]"];
+mod [shape=box, style="rounded,filled", fillcolor="#08427b", fontcolor=white, label="Модератор\n[Person]"];
+pl [shape=box, style="rounded,filled", fillcolor="#08427b", fontcolor=white, label="Игрок\n[Person]"];
+cg [fillcolor="#438dd5", fontcolor=white, label="ChatGuard\n[Software system]\nмодерация чата"];
+pl -> game [label="сообщения"]; game -> cg [label="поток сообщений"]; cg -> game [label="доставить / скрыть,\nмут"]; mod -> cg [label="очередь угроз,\nапелляции (undo)"];
+}
