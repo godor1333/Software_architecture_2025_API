@@ -1,0 +1,10 @@
+digraph G {
+graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, bgcolor=white, pad=0.3, nodesep=0.45, ranksep=0.7, labelloc=t];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#2b4a7a", fillcolor="#dce7f7", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=8, color="#555555"];
+label="C4 Level 1 — System Context: TumorSeg";
+pacs [fillcolor="#e8e8e8", color="#888888", label="PACS / МРТ-томограф\n[External]"];
+rad [shape=box, style="rounded,filled", fillcolor="#08427b", fontcolor=white, label="Врач-рентгенолог\n[Person]"];
+ts [fillcolor="#438dd5", fontcolor=white, label="TumorSeg\n[Software system]\nсегментация и объём опухоли"];
+pacs -> ts [label="NIfTI / DICOM-серия"]; rad -> ts [label="результаты, срезы"]; ts -> rad [label="маска, объём (мл),\nPNG-визуализация"];
+}
