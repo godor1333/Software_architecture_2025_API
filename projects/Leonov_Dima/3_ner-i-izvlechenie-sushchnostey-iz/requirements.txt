@@ -1,0 +1,14 @@
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+kafka-python==2.0.2
+spacy==3.8.2
+ru_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl
+transformers==4.46.3
+tokenizers==0.20.3
+elasticsearch==8.15.1
+psycopg[binary]==3.2.3
+psycopg-pool==3.2.4
+matplotlib==3.9.3
+pytest==8.3.4
+httpx==0.28.1

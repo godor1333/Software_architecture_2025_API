@@ -1,0 +1,202 @@
+{
+  "train_articles": 1800,
+  "test_articles": 300,
+  "test_mentions": 2907,
+  "hf_params": 1478985,
+  "hf_history": [
+    {
+      "epoch": 1,
+      "loss": 0.8662035632795758,
+      "sec": 27.5
+    },
+    {
+      "epoch": 2,
+      "loss": 0.05801155416501893,
+      "sec": 26.5
+    },
+    {
+      "epoch": 3,
+      "loss": 0.03899247681101163,
+      "sec": 16.9
+    },
+    {
+      "epoch": 4,
+      "loss": 0.031051752385165957,
+      "sec": 15.2
+    }
+  ],
+  "ner": {
+    "spaCy ru_core_news_sm (baseline)": {
+      "PER": {
+        "precision": 0.8527,
+        "recall": 1.0,
+        "f1": 0.9205,
+        "support": 550
+      },
+      "ORG": {
+        "precision": 0.7335,
+        "recall": 0.7229,
+        "f1": 0.7282,
+        "support": 1043
+      },
+      "LOC": {
+        "precision": 0.9016,
+        "recall": 0.978,
+        "f1": 0.9383,
+        "support": 909
+      },
+      "EVENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 405
+      },
+      "micro": {
+        "precision": 0.8247,
+        "recall": 0.7544,
+        "f1": 0.788,
+        "support": 2907
+      },
+      "ms_per_article": 14.8
+    },
+    "словарь (gazetteer)": {
+      "PER": {
+        "precision": 0.1873,
+        "recall": 0.1873,
+        "f1": 0.1873,
+        "support": 550
+      },
+      "ORG": {
+        "precision": 1.0,
+        "recall": 0.999,
+        "f1": 0.9995,
+        "support": 1043
+      },
+      "LOC": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 909
+      },
+      "EVENT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 405
+      },
+      "micro": {
+        "precision": 0.8462,
+        "recall": 0.8459,
+        "f1": 0.846,
+        "support": 2907
+      },
+      "ms_per_article": 0.1
+    },
+    "HF BERT": {
+      "PER": {
+        "precision": 0.06,
+        "recall": 0.2545,
+        "f1": 0.0971,
+        "support": 550
+      },
+      "ORG": {
+        "precision": 0.3836,
+        "recall": 0.8859,
+        "f1": 0.5353,
+        "support": 1043
+      },
+      "LOC": {
+        "precision": 0.5228,
+        "recall": 0.7943,
+        "f1": 0.6306,
+        "support": 909
+      },
+      "EVENT": {
+        "precision": 0.3163,
+        "recall": 0.9654,
+        "f1": 0.4765,
+        "support": 405
+      },
+      "micro": {
+        "precision": 0.2958,
+        "recall": 0.7489,
+        "f1": 0.4241,
+        "support": 2907
+      },
+      "ms_per_article": 5.1
+    },
+    "ансамбль: словарь + HF BERT": {
+      "PER": {
+        "precision": 0.0842,
+        "recall": 0.2545,
+        "f1": 0.1266,
+        "support": 550
+      },
+      "ORG": {
+        "precision": 0.5849,
+        "recall": 0.9904,
+        "f1": 0.7355,
+        "support": 1043
+      },
+      "LOC": {
+        "precision": 0.7097,
+        "recall": 0.9978,
+        "f1": 0.8294,
+        "support": 909
+      },
+      "EVENT": {
+        "precision": 0.3659,
+        "recall": 1.0,
+        "f1": 0.5357,
+        "support": 405
+      },
+      "micro": {
+        "precision": 0.4275,
+        "recall": 0.8548,
+        "f1": 0.57,
+        "support": 2907
+      },
+      "ms_per_article": 5.2
+    },
+    "ансамбль: словарь + spaCy": {
+      "PER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 550
+      },
+      "ORG": {
+        "precision": 0.9766,
+        "recall": 0.999,
+        "f1": 0.9877,
+        "support": 1043
+      },
+      "LOC": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 909
+      },
+      "EVENT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 405
+      },
+      "micro": {
+        "precision": 0.9915,
+        "recall": 0.9997,
+        "f1": 0.9955,
+        "support": 2907
+      },
+      "ms_per_article": 15.9
+    }
+  },
+  "linking": {
+    "known_accuracy": 1.0,
+    "known_mentions": 2357,
+    "new_entities_gold": 24,
+    "new_entities_predicted": 38,
+    "new_cluster_purity": 0.8164
+  }
+}
