@@ -1,0 +1,55 @@
+{
+  "n_train": 56000,
+  "n_test": 24000,
+  "fraud_rate": 0.0362875,
+  "features": [
+    "amount_log",
+    "amount_to_avg",
+    "hour",
+    "is_night",
+    "new_device",
+    "foreign_ip",
+    "country_mismatch",
+    "tx_count",
+    "tx_last_10m",
+    "sec_since_prev",
+    "amount_sum_1h",
+    "distinct_devices",
+    "cat_gift_cards",
+    "cat_electronics",
+    "pay_wallet",
+    "small_amount"
+  ],
+  "models": {
+    "rules (baseline)": {
+      "roc_auc": 0.8854076434660394,
+      "pr_auc": 0.1954835253865313,
+      "recall_at_fpr1": 0.07047387606318348,
+      "threshold_fpr1": 0.597009539604187
+    },
+    "logreg (baseline)": {
+      "roc_auc": 0.9562003454738486,
+      "pr_auc": 0.670955786344207,
+      "recall_at_fpr1": 0.551640340218712,
+      "threshold_fpr1": 0.9602165222167969
+    },
+    "xgboost": {
+      "roc_auc": 0.9878534733312045,
+      "pr_auc": 0.8649205151737488,
+      "recall_at_fpr1": 0.8019441069258809,
+      "threshold_fpr1": 0.5416451096534729
+    }
+  },
+  "xgboost_best_iteration": 150,
+  "recall_by_scenario": {
+    "stolen_card": 0.6262626262626263,
+    "card_testing": 0.9929577464788732,
+    "account_takeover": 0.696551724137931,
+    "friendly_fraud": 0.25925925925925924
+  },
+  "at_0.5": {
+    "precision": 0.71259418729817,
+    "recall": 0.804374240583232,
+    "flagged_share": 0.03870833333333333
+  }
+}
