@@ -3,10 +3,10 @@
 
 # Software Architecture 2025 — проекты студентов
 
-[![progress](https://img.shields.io/badge/progress-23%2F40%20(58%25)-blue)](https://godor1333.github.io/Software_architecture_2025_API/) 
+[![progress](https://img.shields.io/badge/progress-24%2F40%20(60%25)-blue)](https://godor1333.github.io/Software_architecture_2025_API/) 
 
 🌐 **Сайт с проектами:** https://godor1333.github.io/Software_architecture_2025_API/  
-🕒 Обновлено: 10.12.2026 19:56 (МСК)
+🕒 Обновлено: 10.12.2026 19:58 (МСК)
 
 Курс «Архитектура программного обеспечения», 2025. Здесь собираются проекты студентов:
 у каждого участника 5 проектов, у каждого проекта — своя папка с заданием (`TASK.md`).
@@ -18,13 +18,13 @@
 |---|:---:|---|
 | [Эля Варганова](#эля-варганова) | 5/5 | `██████████` 100% |
 | [Никита Шарунин](#никита-шарунин) | 0/5 | `░░░░░░░░░░` 0% |
-| [Дима Леонов](#дима-леонов) | 1/5 | `██░░░░░░░░` 20% |
+| [Дима Леонов](#дима-леонов) | 2/5 | `████░░░░░░` 40% |
 | [Лиля Тютерева](#лиля-тютерева) | 2/5 | `████░░░░░░` 40% |
 | [Даша Фролова](#даша-фролова) | 5/5 | `██████████` 100% |
 | [Денис Сивогривов](#денис-сивогривов) | 0/5 | `░░░░░░░░░░` 0% |
 | [Артём Царьков](#артём-царьков) | 5/5 | `██████████` 100% |
 | [Денис Куравин](#денис-куравин) | 5/5 | `██████████` 100% |
-| **Всего** | **23/40** | `██████░░░░` 58% |
+| **Всего** | **24/40** | `██████░░░░` 60% |
 
 ## Проекты
 
@@ -50,12 +50,12 @@
 
 ### Дима Леонов
 
-Папка: [`projects/Leonov_Dima/`](projects/Leonov_Dima) · сдано **1/5**
+Папка: [`projects/Leonov_Dima/`](projects/Leonov_Dima) · сдано **2/5**
 
 - [ ] **1. Антифрод платежей в интернет-магазине** — [📁 папка](projects/Leonov_Dima/1_antifrod-platezhey-v-internet-magazine)
 - [ ] **2. Сегментация опухолей на МРТ** — [📁 папка](projects/Leonov_Dima/2_segmentatsiya-opukholey-na-mrt)
 - [ ] **3. NER и извлечение сущностей из новостных статей** — [📁 папка](projects/Leonov_Dima/3_ner-i-izvlechenie-sushchnostey-iz)
-- [ ] **4. Поиск токсичности в игровых чатах** — [📁 папка](projects/Leonov_Dima/4_poisk-toksichnosti-v-igrovykh-chatakh)
+- [x] **4. Поиск токсичности в игровых чатах** — [📁 папка](projects/Leonov_Dima/4_poisk-toksichnosti-v-igrovykh-chatakh) · [PR #31](https://github.com/godor1333/Software_architecture_2025_API/pull/31) · @limon12314 · принят 10.12.2026
 - [x] **5. Прогнозирование поломок промышленного оборудования** — [📁 папка](projects/Leonov_Dima/5_prognozirovanie-polomok-promyshlennogo) · [PR #32](https://github.com/godor1333/Software_architecture_2025_API/pull/32) · @limon12314 · принят 10.12.2026
 
 ### Лиля Тютерева
