@@ -3,8 +3,8 @@
   "repo": "godor1333/Software_architecture_2025_API",
   "repo_url": "https://github.com/godor1333/Software_architecture_2025_API",
   "site_url": "https://godor1333.github.io/Software_architecture_2025_API/",
-  "updated_at": "2026-12-10T19:48:06+03:00",
-  "done": 21,
+  "updated_at": "2026-12-10T19:56:22+03:00",
+  "done": 23,
   "total": 40,
   "report_checklist": [
     "Цель и проблема проекта",
@@ -447,7 +447,7 @@
       "name": "Дима Леонов",
       "slug": "Leonov_Dima",
       "path": "projects/Leonov_Dima",
-      "done": 0,
+      "done": 1,
       "total": 5,
       "projects": [
         {
@@ -607,13 +607,13 @@
           ],
           "path": "projects/Leonov_Dima/5_prognozirovanie-polomok-promyshlennogo",
           "url": "https://github.com/godor1333/Software_architecture_2025_API/tree/main/projects/Leonov_Dima/5_prognozirovanie-polomok-promyshlennogo",
-          "done": false,
-          "files": 0,
-          "submitted_at": "",
-          "pr": null,
-          "pr_url": "",
-          "by": "",
-          "by_login": false
+          "done": true,
+          "files": 38,
+          "submitted_at": "2026-12-10T16:55:52Z",
+          "pr": 32,
+          "pr_url": "https://github.com/godor1333/Software_architecture_2025_API/pull/32",
+          "by": "limon12314",
+          "by_login": true
         }
       ]
     },
@@ -621,7 +621,7 @@
       "name": "Лиля Тютерева",
       "slug": "Tyutereva_Lilya",
       "path": "projects/Tyutereva_Lilya",
-      "done": 1,
+      "done": 2,
       "total": 5,
       "projects": [
         {
@@ -649,13 +649,13 @@
           ],
           "path": "projects/Tyutereva_Lilya/1_antifrod-strakhovykh-vyplat",
           "url": "https://github.com/godor1333/Software_architecture_2025_API/tree/main/projects/Tyutereva_Lilya/1_antifrod-strakhovykh-vyplat",
-          "done": false,
-          "files": 0,
-          "submitted_at": "",
-          "pr": null,
-          "pr_url": "",
-          "by": "",
-          "by_login": false
+          "done": true,
+          "files": 40,
+          "submitted_at": "2026-12-10T16:48:03Z",
+          "pr": 24,
+          "pr_url": "https://github.com/godor1333/Software_architecture_2025_API/pull/24",
+          "by": "Lil1aTiu",
+          "by_login": true
         },
         {
           "n": 2,
