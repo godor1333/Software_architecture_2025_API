@@ -1,0 +1,16 @@
+{
+  "papers_evaluated": 4,
+  "deduplication_accuracy": 1.0,
+  "baseline_lead3": {
+    "rouge1": 0.3095,
+    "rouge2": 0.1226,
+    "rougeL": 0.2927,
+    "avg_compression_ratio": 0.261
+  },
+  "main_textrank_structured": {
+    "rouge1": 0.6574,
+    "rouge2": 0.5792,
+    "rougeL": 0.5853,
+    "avg_compression_ratio": 0.584
+  }
+}
