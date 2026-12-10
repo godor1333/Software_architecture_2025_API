@@ -1,0 +1,28 @@
+{
+  "corpus_docs": 4,
+  "corpus_chunks": 8,
+  "eval_queries": 10,
+  "out_of_scope_queries": 3,
+  "hallucination_refusal_rate": 1.0,
+  "bm25_baseline": {
+    "hit_at_1": 0.8,
+    "hit_at_3": 0.8,
+    "hit_at_5": 0.9,
+    "mrr": 0.82,
+    "ndcg_at_5": 0.8387
+  },
+  "dense_vector": {
+    "hit_at_1": 0.8,
+    "hit_at_3": 0.9,
+    "hit_at_5": 1.0,
+    "mrr": 0.875,
+    "ndcg_at_5": 0.9062
+  },
+  "hybrid_rrf": {
+    "hit_at_1": 0.7,
+    "hit_at_3": 1.0,
+    "hit_at_5": 1.0,
+    "mrr": 0.8333,
+    "ndcg_at_5": 0.8762
+  }
+}
