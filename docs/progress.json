@@ -3,8 +3,8 @@
   "repo": "godor1333/Software_architecture_2025_API",
   "repo_url": "https://github.com/godor1333/Software_architecture_2025_API",
   "site_url": "https://godor1333.github.io/Software_architecture_2025_API/",
-  "updated_at": "2026-11-26T15:29:43+03:00",
-  "done": 20,
+  "updated_at": "2026-12-10T19:48:06+03:00",
+  "done": 21,
   "total": 40,
   "report_checklist": [
     "Цель и проблема проекта",
@@ -621,7 +621,7 @@
       "name": "Лиля Тютерева",
       "slug": "Tyutereva_Lilya",
       "path": "projects/Tyutereva_Lilya",
-      "done": 0,
+      "done": 1,
       "total": 5,
       "projects": [
         {
@@ -780,13 +780,13 @@
           ],
           "path": "projects/Tyutereva_Lilya/5_rl-dlya-upravleniya-skladskim-robotom",
           "url": "https://github.com/godor1333/Software_architecture_2025_API/tree/main/projects/Tyutereva_Lilya/5_rl-dlya-upravleniya-skladskim-robotom",
-          "done": false,
-          "files": 0,
-          "submitted_at": "",
-          "pr": null,
-          "pr_url": "",
-          "by": "",
-          "by_login": false
+          "done": true,
+          "files": 37,
+          "submitted_at": "2026-12-10T16:47:38Z",
+          "pr": 23,
+          "pr_url": "https://github.com/godor1333/Software_architecture_2025_API/pull/23",
+          "by": "Lil1aTiu",
+          "by_login": true
         }
       ]
     },
