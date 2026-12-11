@@ -42,10 +42,12 @@ class NiftiAdapter(VolumeAdapter):
         import nibabel as nib
 
         suffix = ".nii.gz" if data[:2] == b"\x1f\x8b" else ".nii"
-        with tempfile.NamedTemporaryFile(suffix=suffix) as f:
-            f.write(data)
-            f.flush()
-            img = nib.load(f.name)
+        # nibabel opens the path itself. An open NamedTemporaryFile cannot be
+        # reopened on Windows, so close the written file before nib.load.
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / ("volume" + suffix)
+            path.write_bytes(data)
+            img = nib.load(str(path))
             vol = np.asarray(img.get_fdata(), dtype=np.float32)
             sp = tuple(float(x) for x in img.header.get_zooms()[:3])
         if vol.ndim == 4:

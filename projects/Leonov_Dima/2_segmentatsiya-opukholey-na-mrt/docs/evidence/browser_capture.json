@@ -1,0 +1,12 @@
+{
+  "browser": "158.0.4370.61",
+  "url": "http://127.0.0.1:18202/docs#/default/get_study_v1_studies__sid__get",
+  "study_id": "6a244604432e",
+  "screenshots": [
+    "docs/img/service_swagger_health.png",
+    "docs/img/service_swagger_result.png",
+    "docs/img/service_swagger_response_body.png"
+  ],
+  "captured_at_utc": "2026-12-11T10:19:54.008Z",
+  "response_from_real_server": true
+}

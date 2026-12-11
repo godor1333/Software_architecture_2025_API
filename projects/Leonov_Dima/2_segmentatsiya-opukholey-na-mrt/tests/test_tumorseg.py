@@ -1,3 +1,4 @@
+import gzip
 import io
 import zipfile
 
@@ -23,9 +24,15 @@ def test_synthetic_case_has_tumor_inside_brain(case):
     assert v.shape == m.shape == (96, 96, 24) and m.sum() > 50 and v[m.astype(bool)].mean() > v[v > 0].mean()
 
 
-def test_nifti_roundtrip_keeps_spacing(case):
+@pytest.mark.parametrize("compressed", [True, False])
+def test_nifti_roundtrip_keeps_spacing(case, compressed):
     v, _ = case
-    vol = read_volume("a.nii.gz", to_nifti_bytes(v, SPACING))
+    payload = to_nifti_bytes(v, SPACING)
+    filename = "a.nii.gz"
+    if not compressed:
+        payload = gzip.decompress(payload)
+        filename = "a.nii"
+    vol = read_volume(filename, payload)
     assert vol.spacing == SPACING and np.allclose(vol.data, v)
     assert abs(vol.voxel_ml - 0.003) < 1e-9
 
