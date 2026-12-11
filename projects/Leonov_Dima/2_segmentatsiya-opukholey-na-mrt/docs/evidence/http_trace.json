@@ -1,0 +1,64 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18202/health",
+    "request_headers": {},
+    "request_body": null,
+    "status_code": 200,
+    "response_content_type": "application/json",
+    "response_file": "docs/evidence/health.json",
+    "response_sha256": "e82968f21fb850a7a4629d70b9a1124230534359d4c811238c17e5dcebdd3887"
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18202/v1/studies?sync=true",
+    "request_headers": {
+      "X-API-Token": "dev-token"
+    },
+    "request_body": {
+      "file": "docs/evidence/input_seed_7001.nii.gz",
+      "sha256": "a602283feecaf13feabdc34fc0473a9c44d96057b46e650d5db16252a59b4c4b",
+      "patient_ref": "SYNTHETIC-DEMO-7001"
+    },
+    "status_code": 202,
+    "response_content_type": "application/json",
+    "response_file": "docs/evidence/upload_response.json",
+    "response_sha256": "714e343efd7be86847aaa19f92049bce22ca79736f9b916ed6d5efa526c9e51d"
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18202/v1/studies/6a244604432e",
+    "request_headers": {
+      "X-API-Token": "dev-token"
+    },
+    "request_body": null,
+    "status_code": 200,
+    "response_content_type": "application/json",
+    "response_file": "docs/evidence/study_response.json",
+    "response_sha256": "714e343efd7be86847aaa19f92049bce22ca79736f9b916ed6d5efa526c9e51d"
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18202/v1/studies/6a244604432e/mask",
+    "request_headers": {
+      "X-API-Token": "dev-token"
+    },
+    "request_body": null,
+    "status_code": 200,
+    "response_content_type": "application/gzip",
+    "response_file": "docs/evidence/predicted_mask.nii.gz",
+    "response_sha256": "b42c3c2f14a1db9c61bd30127ce87b6a27d1a8f2354fdcb5ceb643163090b022"
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18202/v1/studies/6a244604432e/preview",
+    "request_headers": {
+      "X-API-Token": "dev-token"
+    },
+    "request_body": null,
+    "status_code": 200,
+    "response_content_type": "image/png",
+    "response_file": "docs/evidence/api_preview.png",
+    "response_sha256": "b84b1aab91e97922156ee820be1633b3c051ec0003377963cec72e8ba1db9fc9"
+  }
+]
