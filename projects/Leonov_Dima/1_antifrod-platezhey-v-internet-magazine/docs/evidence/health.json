@@ -1,0 +1,5 @@
+{
+  "status": "ok",
+  "model": "xgboost",
+  "model_breaker": "closed"
+}

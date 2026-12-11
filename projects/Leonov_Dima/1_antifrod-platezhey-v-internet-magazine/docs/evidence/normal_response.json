@@ -1,0 +1,15 @@
+{
+  "tx_id": "evidence-normal",
+  "user_id": "evidence-user",
+  "ts": "2026-11-01T14:00:00",
+  "amount": 2500.0,
+  "merchant_category": "food",
+  "ip_country": "RU",
+  "device_id": "D1",
+  "score": 0.0053,
+  "decision": "approve",
+  "decided_by": "model",
+  "model": "xgboost",
+  "reasons": [],
+  "latency_ms": 3.83
+}

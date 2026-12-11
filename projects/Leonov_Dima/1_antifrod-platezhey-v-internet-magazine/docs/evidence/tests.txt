@@ -1,0 +1,8 @@
+................                                                         [100%]
+============================== warnings summary ===============================
+tests/test_payguard.py::test_api_sync_and_async
+  C:\Users\1tsar\Documents\ChatGPT\Komarov\revision\leonov_runtime1\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 1 warning in 25.29s
