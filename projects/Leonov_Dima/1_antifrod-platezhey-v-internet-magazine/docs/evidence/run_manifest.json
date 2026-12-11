@@ -1,0 +1,64 @@
+{
+  "captured_at": "2026-12-11T10:05:37.832519+00:00",
+  "base_url": "http://127.0.0.1:18201",
+  "mode": "HTTP FastAPI; XGBoost saved model; in-memory feature store, decision sink and broker",
+  "not_exercised": [
+    "Docker Compose",
+    "Redis",
+    "ClickHouse",
+    "external Kafka",
+    "Grafana"
+  ],
+  "python": "3.12.14",
+  "packages": {
+    "fastapi": "0.115.5",
+    "uvicorn": "0.32.1",
+    "xgboost": "2.1.3",
+    "numpy": "2.1.3",
+    "scikit-learn": "1.5.2"
+  },
+  "model": "models\\xgb_fraud.json",
+  "model_sha256": "5c0a800a0d1ceb6a48d29775b74562d04eca3f223f191112ebc09a6286ace002",
+  "normal": {
+    "tx_id": "evidence-normal",
+    "user_id": "evidence-user",
+    "ts": "2026-11-01T14:00:00",
+    "amount": 2500.0,
+    "merchant_category": "food",
+    "ip_country": "RU",
+    "device_id": "D1",
+    "score": 0.0053,
+    "decision": "approve",
+    "decided_by": "model",
+    "model": "xgboost",
+    "reasons": [],
+    "latency_ms": 3.83
+  },
+  "suspicious": {
+    "tx_id": "evidence-suspicious",
+    "user_id": "evidence-user",
+    "ts": "2026-11-02T03:00:00",
+    "amount": 60000.0,
+    "merchant_category": "electronics",
+    "ip_country": "NG",
+    "device_id": "X1",
+    "score": 0.9994,
+    "decision": "block",
+    "decided_by": "model",
+    "model": "xgboost",
+    "reasons": [
+      "новое устройство",
+      "IP из новой страны",
+      "ночное время",
+      "сумма в 24.0 раза выше средней"
+    ],
+    "latency_ms": 3.56
+  },
+  "scored_transactions": 22,
+  "validation": {
+    "unauthorized": 401,
+    "negative_amount": 422,
+    "readback_matches_score": true
+  },
+  "data": "Synthetic deterministic control examples; not a new quality evaluation"
+}

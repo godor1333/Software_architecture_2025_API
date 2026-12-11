@@ -1,0 +1,45 @@
+INFO:     127.0.0.1:58307 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58321 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58322 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58323 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58324 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58325 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58326 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58327 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58328 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58329 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58330 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58331 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58332 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58333 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58334 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58335 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58336 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58337 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58338 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58339 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58340 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58341 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58342 - "POST /v1/score HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58343 - "GET /v1/transactions/evidence-suspicious HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58344 - "GET /v1/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58345 - "POST /v1/score HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58346 - "POST /v1/score HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:58493 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58493 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58493 - "GET /v1/transactions/evidence-suspicious HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58493 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58493 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58519 - "GET /v1/transactions/evidence-suspicious HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58564 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58577 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58577 - "GET /v1/transactions/evidence-suspicious HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58577 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58577 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58593 - "GET /v1/transactions/evidence-suspicious HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59360 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59369 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59369 - "GET /v1/transactions/evidence-suspicious HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59369 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59369 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59390 - "GET /v1/transactions/evidence-suspicious HTTP/1.1" 200 OK
