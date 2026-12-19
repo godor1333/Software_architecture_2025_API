@@ -3,10 +3,10 @@
 
 # Software Architecture 2025 — проекты студентов
 
-[![progress](https://img.shields.io/badge/progress-25%2F40%20(62%25)-blue)](https://godor1333.github.io/Software_architecture_2025_API/) 
+[![progress](https://img.shields.io/badge/progress-26%2F40%20(65%25)-blue)](https://godor1333.github.io/Software_architecture_2025_API/) 
 
 🌐 **Сайт с проектами:** https://godor1333.github.io/Software_architecture_2025_API/  
-🕒 Обновлено: 10.12.2026 19:59 (МСК)
+🕒 Обновлено: 19.12.2026 11:39 (МСК)
 
 Курс «Архитектура программного обеспечения», 2025. Здесь собираются проекты студентов:
 у каждого участника 5 проектов, у каждого проекта — своя папка с заданием (`TASK.md`).
@@ -19,12 +19,12 @@
 | [Эля Варганова](#эля-варганова) | 5/5 | `██████████` 100% |
 | [Никита Шарунин](#никита-шарунин) | 0/5 | `░░░░░░░░░░` 0% |
 | [Дима Леонов](#дима-леонов) | 3/5 | `██████░░░░` 60% |
-| [Лиля Тютерева](#лиля-тютерева) | 2/5 | `████░░░░░░` 40% |
+| [Лиля Тютерева](#лиля-тютерева) | 3/5 | `██████░░░░` 60% |
 | [Даша Фролова](#даша-фролова) | 5/5 | `██████████` 100% |
 | [Денис Сивогривов](#денис-сивогривов) | 0/5 | `░░░░░░░░░░` 0% |
 | [Артём Царьков](#артём-царьков) | 5/5 | `██████████` 100% |
 | [Денис Куравин](#денис-куравин) | 5/5 | `██████████` 100% |
-| **Всего** | **25/40** | `██████░░░░` 62% |
+| **Всего** | **26/40** | `██████░░░░` 65% |
 
 ## Проекты
 
@@ -60,10 +60,10 @@
 
 ### Лиля Тютерева
 
-Папка: [`projects/Tyutereva_Lilya/`](projects/Tyutereva_Lilya) · сдано **2/5**
+Папка: [`projects/Tyutereva_Lilya/`](projects/Tyutereva_Lilya) · сдано **3/5**
 
 - [x] **1. Антифрод страховых выплат** — [📁 папка](projects/Tyutereva_Lilya/1_antifrod-strakhovykh-vyplat) · [PR #24](https://github.com/godor1333/Software_architecture_2025_API/pull/24) · @Lil1aTiu · принят 10.12.2026
-- [ ] **2. Детекция людей и подсчёт посетителей магазина** — [📁 папка](projects/Tyutereva_Lilya/2_detektsiya-lyudey-i-podschet)
+- [x] **2. Детекция людей и подсчёт посетителей магазина** — [📁 папка](projects/Tyutereva_Lilya/2_detektsiya-lyudey-i-podschet) · [PR #25](https://github.com/godor1333/Software_architecture_2025_API/pull/25) · @Lil1aTiu · принят 19.12.2026
 - [ ] **3. LLM-ассистент по технической документации** — [📁 папка](projects/Tyutereva_Lilya/3_llm-assistent-po-tekhnicheskoy)
 - [ ] **4. Суммаризация научных статей** — [📁 папка](projects/Tyutereva_Lilya/4_summarizatsiya-nauchnykh-statey)
 - [x] **5. RL для управления складским роботом** — [📁 папка](projects/Tyutereva_Lilya/5_rl-dlya-upravleniya-skladskim-robotom) · [PR #23](https://github.com/godor1333/Software_architecture_2025_API/pull/23) · @Lil1aTiu · принят 10.12.2026
