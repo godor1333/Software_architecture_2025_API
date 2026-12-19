@@ -1,0 +1,25 @@
+Фактические результаты запуска (Windows, Docker Desktop, 16.12.2026).
+Сводка и транскрипция видимых результатов со скриншотов, не необработанный журнал.
+
+docker compose ps -a
+api: Up; feature: Up; kafka: Up (healthy); postgres: Up (healthy);
+recommender: Up (healthy); redis: Up (healthy); topics: Exited (0).
+
+Swagger:
+GET /health -> HTTP 200, {"status":"ok","database":"ok"}
+GET /recommendations/1?k=10&algorithm=als -> HTTP 200, cached=false
+Повтор GET /recommendations/1?k=10&algorithm=als -> HTTP 200, cached=true
+POST /events -> HTTP 202, event_id=174dc632-5c8f-45af-822a-efedfaca98c6
+GET /history/1 -> HTTP 200, тот же UUID, user_id=1, track_id=30, listened_sec=100.
+
+Dashboard: events=3001, users=120, tracks=180, охват=100%.
+
+docker compose exec api python -m unittest discover -s tests -v
+Ran 21 tests in 1.437s
+OK
+
+py scripts/smoke.py
+{'status': 'ok', 'database': 'ok'}
+Accepted: {'status': 'accepted', 'event_id': '7aa920a2-4a3c-49b4-96db-dbade2a404c3'}
+Replay: {'status': 'accepted', 'event_id': '7aa920a2-4a3c-49b4-96db-dbade2a404c3'}
+PASS: Kafka → PostgreSQL → refreshed ALS → API; event stored once

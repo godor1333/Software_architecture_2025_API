@@ -1,0 +1,98 @@
+{
+  "user_id": 1,
+  "algorithm": "als",
+  "model_version": "6683356a7ccc431987c8a8607d232e15",
+  "cached": false,
+  "items": [
+    {
+      "track_id": 23,
+      "title": "Лунный ритм",
+      "artist": "Исполнитель 1.5",
+      "genre": "Рок",
+      "duration_sec": 224,
+      "score": 0.864927,
+      "rank": 1
+    },
+    {
+      "track_id": 45,
+      "title": "Яркий свет",
+      "artist": "Исполнитель 2.3",
+      "genre": "Джаз",
+      "duration_sec": 208,
+      "score": 0.838762,
+      "rank": 2
+    },
+    {
+      "track_id": 27,
+      "title": "Синий ритм",
+      "artist": "Исполнитель 1.6",
+      "genre": "Рок",
+      "duration_sec": 232,
+      "score": 0.778798,
+      "rank": 3
+    },
+    {
+      "track_id": 16,
+      "title": "Ночной свет",
+      "artist": "Исполнитель 1.4",
+      "genre": "Рок",
+      "duration_sec": 210,
+      "score": 0.767013,
+      "rank": 4
+    },
+    {
+      "track_id": 6,
+      "title": "Ночной ветер",
+      "artist": "Исполнитель 1.2",
+      "genre": "Рок",
+      "duration_sec": 190,
+      "score": 0.75393,
+      "rank": 5
+    },
+    {
+      "track_id": 12,
+      "title": "Тихий свет",
+      "artist": "Исполнитель 1.3",
+      "genre": "Рок",
+      "duration_sec": 202,
+      "score": 0.684375,
+      "rank": 6
+    },
+    {
+      "track_id": 43,
+      "title": "Лунный свет",
+      "artist": "Исполнитель 2.3",
+      "genre": "Джаз",
+      "duration_sec": 204,
+      "score": 0.658486,
+      "rank": 7
+    },
+    {
+      "track_id": 66,
+      "title": "Ночной ветер",
+      "artist": "Исполнитель 3.2",
+      "genre": "Электроника",
+      "duration_sec": 190,
+      "score": 0.640196,
+      "rank": 8
+    },
+    {
+      "track_id": 7,
+      "title": "Синий ветер",
+      "artist": "Исполнитель 1.2",
+      "genre": "Рок",
+      "duration_sec": 192,
+      "score": 0.631841,
+      "rank": 9
+    },
+    {
+      "track_id": 38,
+      "title": "Мягкий ветер",
+      "artist": "Исполнитель 2.2",
+      "genre": "Джаз",
+      "duration_sec": 194,
+      "score": 0.618219,
+      "rank": 10
+    }
+  ]
+}
