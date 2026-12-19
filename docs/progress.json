@@ -3,8 +3,8 @@
   "repo": "godor1333/Software_architecture_2025_API",
   "repo_url": "https://github.com/godor1333/Software_architecture_2025_API",
   "site_url": "https://godor1333.github.io/Software_architecture_2025_API/",
-  "updated_at": "2026-12-19T11:40:46+03:00",
-  "done": 28,
+  "updated_at": "2026-12-19T12:10:43+03:00",
+  "done": 29,
   "total": 40,
   "report_checklist": [
     "Цель и проблема проекта",
@@ -447,7 +447,7 @@
       "name": "Дима Леонов",
       "slug": "Leonov_Dima",
       "path": "projects/Leonov_Dima",
-      "done": 3,
+      "done": 4,
       "total": 5,
       "projects": [
         {
@@ -475,13 +475,13 @@
           ],
           "path": "projects/Leonov_Dima/1_antifrod-platezhey-v-internet-magazine",
           "url": "https://github.com/godor1333/Software_architecture_2025_API/tree/main/projects/Leonov_Dima/1_antifrod-platezhey-v-internet-magazine",
-          "done": false,
-          "files": 0,
-          "submitted_at": "",
-          "pr": null,
-          "pr_url": "",
-          "by": "",
-          "by_login": false
+          "done": true,
+          "files": 57,
+          "submitted_at": "2026-12-19T09:10:17Z",
+          "pr": 28,
+          "pr_url": "https://github.com/godor1333/Software_architecture_2025_API/pull/28",
+          "by": "limon12314",
+          "by_login": true
         },
         {
           "n": 2,

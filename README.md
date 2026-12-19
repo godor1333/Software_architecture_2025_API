@@ -3,10 +3,10 @@
 
 # Software Architecture 2025 — проекты студентов
 
-[![progress](https://img.shields.io/badge/progress-28%2F40%20(70%25)-blue)](https://godor1333.github.io/Software_architecture_2025_API/) 
+[![progress](https://img.shields.io/badge/progress-29%2F40%20(72%25)-blue)](https://godor1333.github.io/Software_architecture_2025_API/) 
 
 🌐 **Сайт с проектами:** https://godor1333.github.io/Software_architecture_2025_API/  
-🕒 Обновлено: 19.12.2026 11:40 (МСК)
+🕒 Обновлено: 19.12.2026 12:10 (МСК)
 
 Курс «Архитектура программного обеспечения», 2025. Здесь собираются проекты студентов:
 у каждого участника 5 проектов, у каждого проекта — своя папка с заданием (`TASK.md`).
@@ -18,13 +18,13 @@
 |---|:---:|---|
 | [Эля Варганова](#эля-варганова) | 5/5 | `██████████` 100% |
 | [Никита Шарунин](#никита-шарунин) | 0/5 | `░░░░░░░░░░` 0% |
-| [Дима Леонов](#дима-леонов) | 3/5 | `██████░░░░` 60% |
+| [Дима Леонов](#дима-леонов) | 4/5 | `████████░░` 80% |
 | [Лиля Тютерева](#лиля-тютерева) | 5/5 | `██████████` 100% |
 | [Даша Фролова](#даша-фролова) | 5/5 | `██████████` 100% |
 | [Денис Сивогривов](#денис-сивогривов) | 0/5 | `░░░░░░░░░░` 0% |
 | [Артём Царьков](#артём-царьков) | 5/5 | `██████████` 100% |
 | [Денис Куравин](#денис-куравин) | 5/5 | `██████████` 100% |
-| **Всего** | **28/40** | `███████░░░` 70% |
+| **Всего** | **29/40** | `███████░░░` 72% |
 
 ## Проекты
 
@@ -50,9 +50,9 @@
 
 ### Дима Леонов
 
-Папка: [`projects/Leonov_Dima/`](projects/Leonov_Dima) · сдано **3/5**
+Папка: [`projects/Leonov_Dima/`](projects/Leonov_Dima) · сдано **4/5**
 
-- [ ] **1. Антифрод платежей в интернет-магазине** — [📁 папка](projects/Leonov_Dima/1_antifrod-platezhey-v-internet-magazine)
+- [x] **1. Антифрод платежей в интернет-магазине** — [📁 папка](projects/Leonov_Dima/1_antifrod-platezhey-v-internet-magazine) · [PR #28](https://github.com/godor1333/Software_architecture_2025_API/pull/28) · @limon12314 · принят 19.12.2026
 - [ ] **2. Сегментация опухолей на МРТ** — [📁 папка](projects/Leonov_Dima/2_segmentatsiya-opukholey-na-mrt)
 - [x] **3. NER и извлечение сущностей из новостных статей** — [📁 папка](projects/Leonov_Dima/3_ner-i-izvlechenie-sushchnostey-iz) · [PR #30](https://github.com/godor1333/Software_architecture_2025_API/pull/30) · @limon12314 · принят 10.12.2026
 - [x] **4. Поиск токсичности в игровых чатах** — [📁 папка](projects/Leonov_Dima/4_poisk-toksichnosti-v-igrovykh-chatakh) · [PR #31](https://github.com/godor1333/Software_architecture_2025_API/pull/31) · @limon12314 · принят 10.12.2026
