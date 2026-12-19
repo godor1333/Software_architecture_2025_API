@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Городские датчики</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;background:#eef3f6;color:#122d3d;font:16px system-ui;padding:24px}header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}h1{margin-right:auto;letter-spacing:-1px}a{color:#006966}article,section{background:white;border:1px solid #d5e0e5;border-radius:15px;padding:20px;margin-bottom:16px;overflow:auto}article{flex:1;min-width:150px}strong{font-size:30px;display:block}button,select{background:#086a67;color:white;border:0;border-radius:7px;padding:11px;font:inherit;cursor:pointer}select{background:#e8f4f3;color:#123644}h2{font-size:19px;margin:0 auto 0 0}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:10px;border-bottom:1px solid #edf2f4}th,small{font-size:13px;color:#516777}.warn{color:#ac3927;background:#fff3ec}canvas{width:100%;height:220px}#msg{min-height:24px;font-size:14px;overflow-wrap:anywhere}
+</style>
+<header><h1>Городские датчики</h1><a href="/docs">Swagger</a><a href="http://localhost:3050/d/city-iot">Grafana</a></header>
+<div class="row"><article>Измерения<strong id="total">—</strong></article><article>Станции<strong id="stations">—</strong></article><article>Тревоги<strong id="alerts">—</strong></article></div>
+<section><div class="row"><h2>Последние 60 измерений</h2><select id="station" aria-label="Станция"><option>S01<option>S02<option>S03<option>S04</select><select id="metric" aria-label="Показатель"><option value="temperature">Температура, °C<option value="noise">Шум, дБ<option value="pm25">PM2.5, мкг/м³<option value="humidity">Влажность, %</select></div>
+<canvas id="chart" width="1040" height="220"></canvas><div class="row"><small>Красные точки — тревоги по любому показателю станции</small><button id="send">Отправить тестовый скачок</button></div><div id="msg" role="status"></div></section>
+<section><h2>Лента тревог по всем станциям</h2><table><thead><tr><th>Время</th><th>Станция</th><th>Главное отклонение</th><th>Значение</th><th>Отклонение, σ</th></tr></thead><tbody id="rows"></tbody></table></section>
+<script>
+const $=id=>document.getElementById(id), metrics=Object.fromEntries([...$('metric').options].map(o=>[o.value,o.text]));
+async function get(path,opt){let r=await fetch(path,opt);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+function plot(rows,k){
+ let ctx=$('chart').getContext('2d');ctx.clearRect(0,0,1040,220);ctx.font='14px sans-serif';ctx.fillStyle='#516777';
+ if(!rows.length){ctx.fillText('Ожидание данных станции',60,110);return}
+ let v=rows.map(r=>r[k]),lo=Math.min(...v)-1,hi=Math.max(...v)+1;
+ for(let i=0;i<5;i++){ctx.fillText((hi-i*(hi-lo)/4).toFixed(1),0,29+i*40);ctx.fillRect(60,24+i*40,960,.4)}
+ let pts=v.map((n,i)=>[60+i*960/Math.max(1,v.length-1),24+160*(hi-n)/(hi-lo)]);
+ ctx.beginPath();pts.forEach(p=>ctx.lineTo(...p));ctx.strokeStyle='#087e78';ctx.lineWidth=2;ctx.stroke();
+ pts.forEach((p,i)=>{ctx.beginPath();ctx.fillStyle=rows[i].anomaly?'#cc4322':'#087e78';ctx.arc(...p,rows[i].anomaly?5:2,0,7);ctx.fill()});
+ ctx.fillStyle='#516777';ctx.fillText(new Date(rows[0].ts).toLocaleTimeString(),60,210);ctx.fillText(new Date(rows.at(-1).ts).toLocaleTimeString(),945,210)}
+async function update(){try{
+ let s=$('station').value,[stats,rows,alerts]=await Promise.all([get('/stats'),get('/readings?limit=60&sensor='+s),get('/alerts?limit=10')]);
+ if(s!==$('station').value)return;
+ for(let k in stats)$(k).textContent=stats[k];plot(rows.reverse(),$('metric').value);
+ $('rows').replaceChildren();for(let r of alerts){let tr=$('rows').insertRow();for(let x of [new Date(r.ts).toLocaleString(),r.sensor,metrics[r.factor],r[r.factor],r.deviation])tr.insertCell().textContent=x;tr.lastChild.className='warn'}
+ }catch(e){$('msg').textContent=e.message}}
+$('send').onclick=async()=>{try{let data={sensor:$('station').value,temperature:81,humidity:57,noise:55,pm25:25};let r=await get('/readings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});$('msg').textContent='Принято измерение температуры 81 °C · '+r.event_id;$('metric').value='temperature';setTimeout(update,800)}catch(e){$('msg').textContent=e.message}};
+$('station').onchange=$('metric').onchange=update;update();setInterval(update,4000)
+</script></html>

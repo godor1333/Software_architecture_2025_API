@@ -1,0 +1,16 @@
+digraph G {
+graph [bgcolor=white,ranksep=.5,nodesep=.32]
+node [fontname="DejaVu Sans",shape=box,style="filled,rounded",fillcolor="#e8f2fa",color="#4781a9",fontsize=13,margin=".16,.10"]
+edge [fontname="DejaVu Sans",fontsize=11,color="#275777"]
+{rank=same; a[label="Оператор"]; b[label="FastAPI\nпанель и REST"]; c[label="Симулятор"]}
+a->b[label=" HTTP"]
+k[label="Kafka • измерения",fillcolor="#d2f3ed"]
+b->k[style=dashed];c->k[style=dashed]
+d[label="Обработчик\nIsolation Forest + порог"]
+k->d[style=dashed]
+{rank=same; db[label="TimescaleDB\nистория"]; al[label="Kafka • тревоги"]; dl[label="Kafka • DLQ"]}
+d->db[label=" SQL"];d->al[style=dashed];d->dl[style=dashed]
+b->db[label=" чтение"]
+g[label="Grafana"];g->db[label=" SQL",dir=forward,constraint=false]
+db->g[style=invis]
+}

@@ -1,0 +1,16 @@
+apiVersion: 1
+datasources:
+  - name: City
+    uid: citydb
+    type: postgres
+    url: db:5432
+    user: city
+    access: proxy
+    isDefault: true
+    jsonData:
+      database: city
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: true
+    secureJsonData:
+      password: $CITY_PASSWORD

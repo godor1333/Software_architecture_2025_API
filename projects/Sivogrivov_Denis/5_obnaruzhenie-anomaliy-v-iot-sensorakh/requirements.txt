@@ -1,0 +1,8 @@
+numpy==2.3.5
+scikit-learn==1.8.0
+fastapi==0.115.12
+pydantic==2.11.4
+uvicorn==0.34.2
+httpx==0.28.1
+psycopg[binary]==3.2.6
+confluent-kafka==2.8.0
