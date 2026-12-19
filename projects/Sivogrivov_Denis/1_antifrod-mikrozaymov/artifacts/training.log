@@ -1,0 +1,69 @@
+{
+  "seed": 42,
+  "n": 12000,
+  "train": 7200,
+  "validation": 1800,
+  "test": 3000,
+  "test_positive": 202,
+  "fraud_rate": 0.06725,
+  "threshold": 0.11000000000000001,
+  "baseline": {
+    "roc_auc": 0.7403360957968563,
+    "pr_auc": 0.21252977446051108,
+    "precision": 0.2040358744394619,
+    "recall": 0.4504950495049505,
+    "f1": 0.2808641975308642,
+    "confusion_matrix": [
+      [
+        2443,
+        355
+      ],
+      [
+        111,
+        91
+      ]
+    ]
+  },
+  "catboost": {
+    "roc_auc": 0.7320168578687747,
+    "pr_auc": 0.2185727639049966,
+    "precision": 0.21717171717171718,
+    "recall": 0.42574257425742573,
+    "f1": 0.28762541806020064,
+    "confusion_matrix": [
+      [
+        2488,
+        310
+      ],
+      [
+        116,
+        86
+      ]
+    ]
+  },
+  "hybrid": {
+    "roc_auc": 0.7290824775829977,
+    "pr_auc": 0.17768388241441893,
+    "precision": 0.21377672209026127,
+    "recall": 0.44554455445544555,
+    "f1": 0.28892455858747995,
+    "confusion_matrix": [
+      [
+        2467,
+        331
+      ],
+      [
+        112,
+        90
+      ]
+    ]
+  },
+  "features": [
+    "applications_24h",
+    "device_accounts_24h",
+    "phone_accounts_24h",
+    "identity_mismatch",
+    "contact_changed",
+    "account_age_days"
+  ]
+}

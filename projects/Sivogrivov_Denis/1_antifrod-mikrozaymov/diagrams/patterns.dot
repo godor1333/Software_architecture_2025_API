@@ -1,0 +1,5 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.2,ranksep=.35]; node [shape=box,style="rounded,filled",fillcolor="#f0f4f8",fontname="DejaVu Sans",fontsize=10]; edge [fontname="DejaVu Sans",fontsize=9];
+ P [label="Processor"]; E [label="Engine"]; R [label="Repository\nget / save"]; M [label="MemoryRepository"]; PG [label="PostgresRepository"]; S [label="RiskStrategy\nscore()"]; C [label="CatBoostStrategy"]; F [label="FeatureService"]; B [label="CircuitBreaker"]; A [label="RedisAdapter"]; I [label="IdentityRule"]; L [label="LinkRule"]; U [label="BurstRule"];
+ P -> E; P -> R; M -> R [arrowhead=empty,style=dashed]; PG -> R [arrowhead=empty,style=dashed]; E -> S; C -> S [arrowhead=empty]; E -> F; F -> B; F -> A; E -> I; I -> L [label="next"]; L -> U [label="next"];
+}

@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS fraud_events (id UUID, status LowCardinality(String), risk_score Nullable(Float64), created_at DateTime64(3) DEFAULT now64(3)) ENGINE=ReplacingMergeTree(created_at) ORDER BY id TTL toDateTime(created_at) + INTERVAL 90 DAY;

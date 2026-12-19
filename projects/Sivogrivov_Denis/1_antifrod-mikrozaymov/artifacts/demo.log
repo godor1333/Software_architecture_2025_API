@@ -1,0 +1,5 @@
+SUBMIT {'application_id': '4e0ae094-1e6e-4923-96f3-d26e7b7d9ae5', 'status': 'NO_FLAG', 'risk_score': 0.0330087745741676, 'reasons': [], 'model_version': 'synthetic-v1'}
+DECISION {'application_id': '4e0ae094-1e6e-4923-96f3-d26e7b7d9ae5', 'status': 'NO_FLAG', 'risk_score': 0.0330087745741676, 'reasons': [], 'model_version': 'synthetic-v1'}
+SUBMIT {'application_id': '517be0c5-4ea7-4f48-b151-cb5b18325182', 'status': 'REVIEW', 'risk_score': 0.6493598670467402, 'reasons': ['identity_mismatch', 'shared_device_and_phone', 'application_burst', 'ml_risk_threshold'], 'model_version': 'synthetic-v1'}
+DECISION {'application_id': '517be0c5-4ea7-4f48-b151-cb5b18325182', 'status': 'REVIEW', 'risk_score': 0.6493598670467402, 'reasons': ['identity_mismatch', 'shared_device_and_phone', 'application_burst', 'ml_risk_threshold'], 'model_version': 'synthetic-v1'}
+ANALYTICS {'REVIEW': 1, 'NO_FLAG': 1}

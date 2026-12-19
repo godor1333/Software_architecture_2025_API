@@ -1,0 +1,12 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad=.15, nodesep=.3, ranksep=.38]; node [shape=box,style="rounded,filled",fillcolor="#f0f4f8",fontname="DejaVu Sans",fontsize=11]; edge [fontname="DejaVu Sans",fontsize=9];
+ client [label="Система заявок / аналитик",fillcolor="#e3eefa"];
+ api [label="FastAPI\nDecision API + dashboard"];
+ input [label="Kafka: applications",shape=component,fillcolor="#e3eefa"];
+ worker [label="Scoring consumer\nFeature service + rules + CatBoost"];
+ pg [label="PostgreSQL\nрешения",shape=cylinder]; redis [label="Redis\nснимки признаков",shape=cylinder];
+ out [label="Kafka: decisions",shape=component,fillcolor="#e3eefa"]; dlq [label="Kafka: DLQ",shape=component];
+ analytics [label="Analytics consumer"]; ch [label="ClickHouse\nагрегаты",shape=cylinder];
+ client -> api [label="HTTP"]; api -> input [label="publish"]; input -> worker [label="consume"]; worker -> pg [label="SQL"]; worker -> redis [label="cache"]; worker -> out [label="publish"]; worker -> dlq [label="bad event"]; out -> analytics; analytics -> ch; analytics -> dlq; api -> pg [label="GET",constraint=false]; api -> ch [label="analytics",constraint=false];
+ {rank=same; pg; redis; worker;} {rank=same; out; dlq;}
+}
