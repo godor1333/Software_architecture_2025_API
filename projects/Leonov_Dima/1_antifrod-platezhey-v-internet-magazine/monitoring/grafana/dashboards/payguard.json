@@ -1,0 +1,174 @@
+{
+ "uid": "payguard",
+ "title": "PayGuard — антифрод платежей",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "refresh": "10s",
+ "schemaVersion": 39,
+ "panels": [
+  {
+   "id": 1,
+   "title": "Решения по минутам",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "grafana-clickhouse-datasource",
+    "uid": "clickhouse"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT toStartOfMinute(inserted_at) AS t, countIf(decision='approve') AS approve, countIf(decision='review') AS review, countIf(decision='block') AS block FROM tx_decisions WHERE $__timeFilter(inserted_at) GROUP BY t ORDER BY t",
+     "format": 0,
+     "queryType": "sql",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "clickhouse"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Доля блокировок, %",
+   "type": "stat",
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 6,
+    "h": 8
+   },
+   "datasource": {
+    "type": "grafana-clickhouse-datasource",
+    "uid": "clickhouse"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT round(100*countIf(decision='block')/count(),2) AS block_pct FROM tx_decisions FINAL",
+     "format": 1,
+     "queryType": "sql",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "clickhouse"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Сумма заблокированных, ₽",
+   "type": "stat",
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 6,
+    "h": 8
+   },
+   "datasource": {
+    "type": "grafana-clickhouse-datasource",
+    "uid": "clickhouse"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT sum(amount) FROM tx_decisions FINAL WHERE decision='block'",
+     "format": 1,
+     "queryType": "sql",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "clickhouse"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Кто принял решение",
+   "type": "barchart",
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "grafana-clickhouse-datasource",
+    "uid": "clickhouse"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT decided_by, count() AS n FROM tx_decisions FINAL GROUP BY decided_by ORDER BY n DESC",
+     "format": 1,
+     "queryType": "sql",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "clickhouse"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Рисковые страны IP (score ≥ 0.5)",
+   "type": "barchart",
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "grafana-clickhouse-datasource",
+    "uid": "clickhouse"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT ip_country, count() AS n FROM tx_decisions FINAL WHERE score >= 0.5 GROUP BY ip_country ORDER BY n DESC LIMIT 10",
+     "format": 1,
+     "queryType": "sql",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "clickhouse"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Топ-15 пользователей по риску",
+   "type": "table",
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 24,
+    "h": 9
+   },
+   "datasource": {
+    "type": "grafana-clickhouse-datasource",
+    "uid": "clickhouse"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT user_id, count() AS tx, round(avg(score),3) AS avg_score, sum(amount) AS amount, countIf(decision='block') AS blocked FROM tx_decisions FINAL GROUP BY user_id ORDER BY avg_score DESC LIMIT 15",
+     "format": 1,
+     "queryType": "sql",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "clickhouse"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, bgcolor=white, pad=0.3, nodesep=0.45, ranksep=0.7, labelloc=t];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#2b4a7a", fillcolor="#dce7f7", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=8, color="#555555"];
+label="C4 Level 2 — Containers: PayGuard";
+shop [fillcolor="#e8e8e8", color="#888888", label="Шлюз"];
+api [fillcolor="#438dd5", fontcolor=white, label="payguard-api\n[FastAPI]"];
+t1 [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="transactions.incoming\n(6 part., key=user_id)"];
+sc [fillcolor="#438dd5", fontcolor=white, label="scorer x2\n[group tx-scorer]\nCoR + XGBoost +\nCircuit Breaker"];
+redis [shape=cylinder, fillcolor="#f5e6c8", color="#a07a2a", label="Redis\nfeature cache\n(user:{id})"];
+t2 [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="transactions.scored"];
+t3 [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="fraud.alerts"];
+sink [fillcolor="#438dd5", fontcolor=white, label="sink\n[group analytics-sink]"];
+ch [shape=cylinder, fillcolor="#f5e6c8", color="#a07a2a", label="ClickHouse\ntx_decisions\n(ReplacingMergeTree)"];
+gr [fillcolor="#e8e8e8", color="#888888", label="Grafana"];
+dlq [shape=cds, fillcolor="#fde2d4", color="#c0582a", label="*.dlq"];
+shop -> api [label="sync /v1/score"]; api -> redis; api -> ch; api -> t1 [label="async"]; t1 -> sc; sc -> redis; sc -> t2; sc -> t3; t2 -> sink; sink -> ch; gr -> ch; sc -> dlq [style=dashed];
+}

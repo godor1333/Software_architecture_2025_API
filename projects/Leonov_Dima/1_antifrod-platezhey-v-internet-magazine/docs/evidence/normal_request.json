@@ -1,0 +1,13 @@
+{
+  "tx_id": "evidence-normal",
+  "user_id": "evidence-user",
+  "ts": "2026-11-01T14:00:00",
+  "amount": 2500.0,
+  "currency": "RUB",
+  "merchant_category": "food",
+  "payment_method": "card",
+  "device_id": "D1",
+  "ip": "192.0.2.10",
+  "ip_country": "RU",
+  "billing_country": "RU"
+}

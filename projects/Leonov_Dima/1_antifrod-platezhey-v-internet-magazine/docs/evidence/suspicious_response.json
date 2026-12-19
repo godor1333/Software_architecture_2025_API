@@ -1,0 +1,20 @@
+{
+  "tx_id": "evidence-suspicious",
+  "user_id": "evidence-user",
+  "ts": "2026-11-02T03:00:00",
+  "amount": 60000.0,
+  "merchant_category": "electronics",
+  "ip_country": "NG",
+  "device_id": "X1",
+  "score": 0.9994,
+  "decision": "block",
+  "decided_by": "model",
+  "model": "xgboost",
+  "reasons": [
+    "новое устройство",
+    "IP из новой страны",
+    "ночное время",
+    "сумма в 24.0 раза выше средней"
+  ],
+  "latency_ms": 3.56
+}

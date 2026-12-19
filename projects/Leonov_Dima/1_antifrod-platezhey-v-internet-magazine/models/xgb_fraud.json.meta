@@ -1,0 +1,1 @@
+{"version": "xgb-2026.11", "features": ["amount_log", "amount_to_avg", "hour", "is_night", "new_device", "foreign_ip", "country_mismatch", "tx_count", "tx_last_10m", "sec_since_prev", "amount_sum_1h", "distinct_devices", "cat_gift_cards", "cat_electronics", "pay_wallet", "small_amount"]}

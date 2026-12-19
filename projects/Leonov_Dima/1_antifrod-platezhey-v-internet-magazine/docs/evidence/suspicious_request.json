@@ -1,0 +1,13 @@
+{
+  "tx_id": "evidence-suspicious",
+  "user_id": "evidence-user",
+  "ts": "2026-11-02T03:00:00",
+  "amount": 60000.0,
+  "currency": "RUB",
+  "merchant_category": "electronics",
+  "payment_method": "card",
+  "device_id": "X1",
+  "ip": "192.0.2.10",
+  "ip_country": "NG",
+  "billing_country": "RU"
+}

@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, bgcolor=white, pad=0.3, nodesep=0.45, ranksep=0.7, labelloc=t];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#2b4a7a", fillcolor="#dce7f7", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=8, color="#555555"];
+label="C4 Level 1 — System Context: PayGuard";
+shop [fillcolor="#e8e8e8", color="#888888", label="Интернет-магазин /\nплатёжный шлюз\n[External system]"];
+an [shape=box, style="rounded,filled", fillcolor="#08427b", fontcolor=white, label="Аналитик антифрода\n[Person]"];
+pg [fillcolor="#438dd5", fontcolor=white, label="PayGuard\n[Software system]\nскоринг транзакций"];
+bank [fillcolor="#e8e8e8", color="#888888", label="Эквайринг / банк\n[External]"];
+shop -> pg [label="транзакция до авторизации\n(REST, < 50 мс)"]; pg -> shop [label="approve / review / block"]; shop -> bank [label="авторизация\n(если approve)"]; an -> pg [label="дашборд, сводки"];
+}
