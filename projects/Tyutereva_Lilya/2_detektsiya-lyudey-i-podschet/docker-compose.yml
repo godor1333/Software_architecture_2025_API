@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  people-counting-api:
+    build: .
+    container_name: people-counting-api
+    ports:
+      - "8001:8001"
+    environment:
+      - ENVIRONMENT=production
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - POSTGRES_DSN=postgresql://retail:retail@postgres:5432/footfall_db
+      - MINIO_ENDPOINT=minio:9000
+    depends_on:
+      - kafka
+      - postgres
+      - minio
+    networks:
+      - retail-cv-net
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    container_name: retail-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - retail-cv-net
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    container_name: retail-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    depends_on:
+      - zookeeper
+    networks:
+      - retail-cv-net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: retail-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=retail
+      - POSTGRES_PASSWORD=retail
+      - POSTGRES_DB=footfall_db
+    networks:
+      - retail-cv-net
+
+  minio:
+    image: rustfs/rustfs:latest
+    container_name: retail-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - RUSTFS_ACCESS_KEY=minioadmin
+      - RUSTFS_SECRET_KEY=minioadmin
+    networks:
+      - retail-cv-net
+
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: retail-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - postgres
+    networks:
+      - retail-cv-net
+
+networks:
+  retail-cv-net:
+    driver: bridge

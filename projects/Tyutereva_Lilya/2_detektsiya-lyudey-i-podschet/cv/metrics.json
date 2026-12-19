@@ -1,0 +1,23 @@
+{
+  "video_source": "data/retail_entrance.mp4",
+  "frames_evaluated": 221,
+  "stride": 15,
+  "yolov8n_onnx": {
+    "avg_latency_ms": 95.01,
+    "fps": 10.5,
+    "mean_confidence": 0.7999,
+    "avg_people_per_frame": 3.71,
+    "max_people_in_frame": 5,
+    "unique_tracks": 7,
+    "counted_entered": 5,
+    "counted_exited": 2
+  },
+  "mog2_baseline": {
+    "avg_latency_ms": 6.27,
+    "fps": 159.6,
+    "avg_blobs_per_frame": 1.64,
+    "max_blobs_in_frame": 7,
+    "counted_entered": 9,
+    "counted_exited": 7
+  }
+}
