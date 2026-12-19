@@ -1,0 +1,94 @@
+{
+  "captured_at_utc": "2026-12-11T10:19:38.243617+00:00",
+  "mode": "real localhost uvicorn HTTP; synchronous processing; CPU",
+  "base_url": "http://127.0.0.1:18202",
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "torch": "2.5.1+cpu",
+      "monai": "1.4.0",
+      "nibabel": "5.3.2",
+      "pydicom": "3.0.1",
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "fastapi": "0.115.5",
+      "pydantic": "2.10.3",
+      "uvicorn": "0.32.1",
+      "httpx": "0.28.1",
+      "pytest": "8.3.4"
+    }
+  },
+  "model": {
+    "name": "unet",
+    "path": "models/unet_tumor.pt",
+    "sha256": "1987014ab05464512984ee9abdeb79a9b00d058e0aa69358e0223aee75799e6c"
+  },
+  "input": {
+    "generator": "tumorseg.synth.make_case",
+    "seed": 7001,
+    "tumor": true,
+    "shape": [
+      96,
+      96,
+      24
+    ],
+    "spacing_mm": [
+      1.0,
+      1.0,
+      3.0
+    ],
+    "file": "docs/evidence/input_seed_7001.nii.gz",
+    "sha256": "a602283feecaf13feabdc34fc0473a9c44d96057b46e650d5db16252a59b4c4b",
+    "ground_truth": "docs/evidence/ground_truth_seed_7001.nii.gz",
+    "ground_truth_sha256": "81eeb25ede9dfddc8412d11cebcf28ed9c6e49ae480dbf36f4a27145155d4b04",
+    "dtype": "float32",
+    "synthetic": true
+  },
+  "limitations": [
+    "One deterministic synthetic MRI phantom; no real patient data or clinical validation.",
+    "Local object files and in-memory metadata; Docker Compose, PostgreSQL and S3 were not run.",
+    "Synchronous HTTP upload is demonstrated; distributed asynchronous worker deployment is not demonstrated."
+  ],
+  "result": {
+    "study_id": "6a244604432e",
+    "patient_ref": "SYNTHETIC-DEMO-7001",
+    "filename": "input_seed_7001.nii.gz",
+    "status": "done",
+    "shape": [
+      96,
+      96,
+      24
+    ],
+    "spacing": [
+      1.0,
+      1.0,
+      3.0
+    ],
+    "model": "unet",
+    "tumor_voxels": 6998,
+    "tumor_volume_ml": 20.99,
+    "max_slice": 13,
+    "processed_at": "2026-12-11T10:19:48.328164+00:00",
+    "processing_ms": 161
+  },
+  "single_case_metrics": {
+    "dice": 0.9426799192885434,
+    "iou": 0.891574780887758,
+    "predicted_voxels": 6998,
+    "ground_truth_voxels": 6383,
+    "predicted_volume_ml": 20.994,
+    "ground_truth_volume_ml": 19.149,
+    "volume_abs_error_ml": 1.845
+  },
+  "output_files": {
+    "predicted_mask.nii.gz": "b42c3c2f14a1db9c61bd30127ce87b6a27d1a8f2354fdcb5ceb643163090b022",
+    "api_preview.png": "b84b1aab91e97922156ee820be1633b3c051ec0003377963cec72e8ba1db9fc9"
+  },
+  "screenshots": [
+    "docs/img/service_swagger_result.png",
+    "docs/img/service_swagger_health.png",
+    "docs/img/service_swagger_response_body.png"
+  ],
+  "completed_at_utc": "2026-12-11T10:19:55.297652+00:00"
+}

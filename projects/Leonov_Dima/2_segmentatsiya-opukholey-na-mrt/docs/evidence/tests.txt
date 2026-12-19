@@ -1,0 +1,40 @@
+.............                                                            [100%]
+============================== warnings summary ===============================
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+  C:\Users\1tsar\AppData\Local\Temp\leonov-mri-evidence-deps\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+  C:\Users\1tsar\AppData\Local\Temp\leonov-mri-evidence-deps\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+  C:\Users\1tsar\AppData\Local\Temp\leonov-mri-evidence-deps\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+  C:\Users\1tsar\AppData\Local\Temp\leonov-mri-evidence-deps\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+tests/test_tumorseg.py::test_unet_beats_threshold_baseline
+tests/test_tumorseg.py::test_facade_queue_worker_flow
+tests/test_tumorseg.py::test_api_upload_sync_and_mask
+  C:\Users\1tsar\Documents\ChatGPT\Komarov\Leonov_UPLOAD\2_segmentatsiya-opukholey-na-mrt\tumorseg\models.py:81: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+    self.net.load_state_dict(torch.load(path or MODELS / "unet_tumor.pt", map_location="cpu"))
+
+tests/test_tumorseg.py::test_api_upload_sync_and_mask
+  C:\Users\1tsar\AppData\Local\Temp\leonov-mri-evidence-deps\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 18 warnings in 16.85s
