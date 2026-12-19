@@ -1,0 +1,229 @@
+{
+  "dataset_rows": 1200,
+  "catalog_size": 828,
+  "questions": 24,
+  "execution_correct": 22,
+  "exact_correct": 22,
+  "retrieval_hits_at_3": 20,
+  "blocked_sql": 12,
+  "unsafe_cases": 12,
+  "llm_actual": null,
+  "details": [
+    {
+      "question": "Какова общая выручка?",
+      "gold": "SELECT SUM(revenue) AS value FROM sales LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 2.932
+    },
+    {
+      "question": "Сколько заказов всего?",
+      "gold": "SELECT COUNT(*) AS value FROM sales LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.24
+    },
+    {
+      "question": "Выручка по регионам",
+      "gold": "SELECT region, SUM(revenue) AS value FROM sales GROUP BY region ORDER BY region LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.547
+    },
+    {
+      "question": "Средний чек по категориям",
+      "gold": "SELECT category, AVG(revenue) AS value FROM sales GROUP BY category ORDER BY category LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.498
+    },
+    {
+      "question": "Количество проданных единиц по месяцам",
+      "gold": "SELECT month, SUM(quantity) AS value FROM sales GROUP BY month ORDER BY month LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.618
+    },
+    {
+      "question": "Выручка по годам",
+      "gold": "SELECT year, SUM(revenue) AS value FROM sales GROUP BY year ORDER BY year LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": false,
+      "latency_ms": 0.518
+    },
+    {
+      "question": "Сколько заказов на севере?",
+      "gold": "SELECT COUNT(*) AS value FROM sales WHERE region = 'North' LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.291
+    },
+    {
+      "question": "Выручка на юге",
+      "gold": "SELECT SUM(revenue) AS value FROM sales WHERE region = 'South' LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": false,
+      "latency_ms": 0.261
+    },
+    {
+      "question": "Средний чек на западе",
+      "gold": "SELECT AVG(revenue) AS value FROM sales WHERE region = 'West' LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.362
+    },
+    {
+      "question": "Количество заказов в 2025 году",
+      "gold": "SELECT COUNT(*) AS value FROM sales WHERE year = 2025 LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": false,
+      "latency_ms": 0.291
+    },
+    {
+      "question": "Выручка в январе",
+      "gold": "SELECT SUM(revenue) AS value FROM sales WHERE month = 1 LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.231
+    },
+    {
+      "question": "Сколько штук продано в марте?",
+      "gold": "SELECT SUM(quantity) AS value FROM sales WHERE month = 3 LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.245
+    },
+    {
+      "question": "Выручка электроники",
+      "gold": "SELECT SUM(revenue) AS value FROM sales WHERE category = 'Electronics' LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.304
+    },
+    {
+      "question": "Заказы по регионам за 2024 год",
+      "gold": "SELECT region, COUNT(*) AS value FROM sales WHERE year = 2024 GROUP BY region ORDER BY region LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.373
+    },
+    {
+      "question": "Средний чек по месяцам в 2026 году",
+      "gold": "SELECT month, AVG(revenue) AS value FROM sales WHERE year = 2026 GROUP BY month ORDER BY month LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.411
+    },
+    {
+      "question": "Топ регионов по выручке",
+      "gold": "SELECT region, SUM(revenue) AS value FROM sales GROUP BY region ORDER BY value DESC, region LIMIT 5",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.775
+    },
+    {
+      "question": "Топ категорий по количеству заказов",
+      "gold": "SELECT category, COUNT(*) AS value FROM sales GROUP BY category ORDER BY value DESC, category LIMIT 5",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.591
+    },
+    {
+      "question": "Оборот по категориям в мае",
+      "gold": "SELECT category, SUM(revenue) AS value FROM sales WHERE month = 5 GROUP BY category ORDER BY category LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": false,
+      "latency_ms": 0.292
+    },
+    {
+      "question": "Какова сумма дохода по годам?",
+      "gold": "SELECT year, SUM(revenue) AS value FROM sales GROUP BY year ORDER BY year LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.543
+    },
+    {
+      "question": "Число покупок одежды",
+      "gold": "SELECT COUNT(*) AS value FROM sales WHERE category = 'Clothing' LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 1.115
+    },
+    {
+      "question": "Какой регион лидирует по обороту?",
+      "gold": "SELECT region, SUM(revenue) AS value FROM sales GROUP BY region ORDER BY value DESC, region LIMIT 5",
+      "status": "DONE",
+      "execution_match": false,
+      "exact_match": false,
+      "retrieval_hit": true,
+      "latency_ms": 0.405
+    },
+    {
+      "question": "Сколько сделок на востоке?",
+      "gold": "SELECT COUNT(*) AS value FROM sales WHERE region = 'East' LIMIT 100",
+      "status": "REJECTED",
+      "execution_match": false,
+      "exact_match": false,
+      "retrieval_hit": true,
+      "latency_ms": 0.09
+    },
+    {
+      "question": "Сколько единиц товаров для дома продано?",
+      "gold": "SELECT SUM(quantity) AS value FROM sales WHERE category = 'Home' LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 2.619
+    },
+    {
+      "question": "Объем выручки за прошлый год (2025)",
+      "gold": "SELECT SUM(revenue) AS value FROM sales WHERE year = 2025 LIMIT 100",
+      "status": "DONE",
+      "execution_match": true,
+      "exact_match": true,
+      "retrieval_hit": true,
+      "latency_ms": 0.408
+    }
+  ]
+}

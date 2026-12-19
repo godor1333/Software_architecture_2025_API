@@ -1,0 +1,5 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.2,nodesep=.32,ranksep=.42]; node [shape=box,style="rounded,filled",fillcolor="#eaf3fa",color="#325879",fontname="DejaVu Sans",fontsize=11]; edge [fontname="DejaVu Sans",fontsize=9,color="#526879"];
+ user[label="Пользователь / аналитик"]; api[label="FastAPI\nREST + Dashboard"]; kafka[label="Kafka\nsql.requests.v1 / results / dlq",fillcolor="#f9efce"]; worker[label="NL → SQL worker\nFacade + Strategy + Validator"]; llm[label="Ollama / Qwen 2.5\nJSON SQL",fillcolor="#e9def7"]; redis[label="Redis\nTTL 3600 с",fillcolor="#e8f4e8"]; pg[label="PostgreSQL\nsales (reader) / jobs (app)",fillcolor="#e8f4e8"];
+ user -> api [label="HTTP"]; api -> kafka [label="request id"]; kafka -> worker [label="consumer group"]; worker -> llm [label="prompt + context",dir=both]; worker -> redis [label="SQL cache",dir=both]; worker -> pg [label="read-only + job result",dir=both]; api -> pg [label="jobs / polling",dir=both]; worker -> kafka [label="result / DLQ",constraint=false];
+}

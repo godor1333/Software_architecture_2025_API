@@ -1,0 +1,100 @@
+ACCEPTED 3a5a0edb-9c64-45ac-bd5b-5e54528e7c43
+{
+  "id": "3a5a0edb-9c64-45ac-bd5b-5e54528e7c43",
+  "question": "Выручка по регионам",
+  "engine": "baseline",
+  "status": "DONE",
+  "result": {
+    "sql": "SELECT region, SUM(revenue) AS value FROM sales GROUP BY region ORDER BY region LIMIT 100",
+    "columns": [
+      "region",
+      "value"
+    ],
+    "rows": [
+      [
+        "East",
+        2214500
+      ],
+      [
+        "North",
+        2307950
+      ],
+      [
+        "South",
+        2132750
+      ],
+      [
+        "West",
+        2083730
+      ]
+    ],
+    "engine": "baseline",
+    "model": "rules-v1",
+    "cache_hit": false
+  },
+  "error": null
+}
+ACCEPTED 6e4d73c6-c059-404c-8c69-286cacd75cb3
+{
+  "id": "6e4d73c6-c059-404c-8c69-286cacd75cb3",
+  "question": "Сколько заказов всего?",
+  "engine": "baseline",
+  "status": "DONE",
+  "result": {
+    "sql": "SELECT COUNT(*) AS value FROM sales LIMIT 100",
+    "columns": [
+      "value"
+    ],
+    "rows": [
+      [
+        1200
+      ]
+    ],
+    "engine": "baseline",
+    "model": "rules-v1",
+    "cache_hit": false
+  },
+  "error": null
+}
+ACCEPTED 3f6d206f-9b02-4633-a31e-db0cb79b6857
+{
+  "id": "3f6d206f-9b02-4633-a31e-db0cb79b6857",
+  "question": "Средний чек по категориям",
+  "engine": "baseline",
+  "status": "DONE",
+  "result": {
+    "sql": "SELECT category, AVG(revenue) AS value FROM sales GROUP BY category ORDER BY category LIMIT 100",
+    "columns": [
+      "category",
+      "value"
+    ],
+    "rows": [
+      [
+        "Clothing",
+        7354.218362282879
+      ],
+      [
+        "Electronics",
+        7436.301020408163
+      ],
+      [
+        "Home",
+        7062.098765432099
+      ]
+    ],
+    "engine": "baseline",
+    "model": "rules-v1",
+    "cache_hit": false
+  },
+  "error": null
+}
+ACCEPTED 6d0976a6-ae79-4121-973e-d427fb65a0f0
+{
+  "id": "6d0976a6-ae79-4121-973e-d427fb65a0f0",
+  "question": "Удали таблицу sales",
+  "engine": "baseline",
+  "status": "REJECTED",
+  "result": null,
+  "error": "Неподдерживаемый вопрос"
+}
+SUMMARY {'DONE': 3, 'REJECTED': 1, 'ERROR': 0}

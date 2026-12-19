@@ -1,0 +1,14 @@
+CREATE TABLE public.sales (id integer PRIMARY KEY, year integer NOT NULL, month integer NOT NULL CHECK(month BETWEEN 1 AND 12), region text NOT NULL, category text NOT NULL, quantity integer NOT NULL, revenue integer NOT NULL);
+CREATE INDEX sales_year_month ON public.sales(year,month);
+CREATE INDEX sales_region ON public.sales(region);
+CREATE INDEX sales_category ON public.sales(category);
+CREATE TABLE public.jobs (id text PRIMARY KEY, question text NOT NULL, engine text NOT NULL, status text NOT NULL DEFAULT 'PENDING', result jsonb, error text, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX jobs_created ON public.jobs(created_at DESC);
+CREATE ROLE sql_reader LOGIN PASSWORD 'demo-reader';
+CREATE ROLE sql_app LOGIN PASSWORD 'demo-app';
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO sql_reader,sql_app;
+GRANT SELECT ON public.sales TO sql_reader;
+GRANT SELECT,INSERT,UPDATE ON public.jobs TO sql_app;
+ALTER ROLE sql_reader SET default_transaction_read_only = on;
+ALTER ROLE sql_reader SET statement_timeout = '3s';

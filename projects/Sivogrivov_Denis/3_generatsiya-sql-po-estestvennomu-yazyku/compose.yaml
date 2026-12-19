@@ -1,0 +1,71 @@
+name: nlsql
+x-app: &app
+  build: .
+  image: nlsql:local
+  restart: on-failure
+  environment:
+    MODE: stream
+    API_KEY: ${API_KEY:-demo-key}
+    LLM_MODEL: ${LLM_MODEL:-qwen2.5:1.5b}
+    OLLAMA_URL: http://ollama:11434
+    JOBS_URL: postgresql://sql_app:demo-app@postgres:5432/analytics
+    QUERY_URL: postgresql://sql_reader:demo-reader@postgres:5432/analytics
+    REDIS_URL: redis://redis:6379/0
+    KAFKA_BOOTSTRAP: kafka:9092
+  depends_on:
+    postgres: {condition: service_healthy}
+    kafka-init: {condition: service_completed_successfully}
+    redis: {condition: service_started}
+    ollama: {condition: service_started}
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: analytics
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: demo-postgres
+    volumes: [pg_data:/var/lib/postgresql/data, './sql/01_schema.sql:/docker-entrypoint-initdb.d/01.sql:ro', './sql/02_seed.sql:/docker-entrypoint-initdb.d/02.sql:ro']
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d analytics']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  ollama:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_NUM_PARALLEL: 1
+      OLLAMA_MAX_LOADED_MODELS: 1
+    volumes: [ollama_data:/root/.ollama]
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes: [kafka_data:/var/lib/kafka/data]
+  kafka-init:
+    image: apache/kafka:3.9.1
+    depends_on: [kafka]
+    entrypoint: ["/bin/bash", "-ec"]
+    command: ['until /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list; do sleep 3; done; for topic in sql.requests.v1 sql.results.v1 sql.dlq.v1; do /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic $$topic --partitions 3 --replication-factor 1 --config retention.ms=604800000; done']
+  api:
+    <<: *app
+    ports: ['127.0.0.1:8002:8000']
+  worker:
+    <<: *app
+    command: [python, -m, app.worker]
+volumes:
+  pg_data:
+  kafka_data:
+  ollama_data:
