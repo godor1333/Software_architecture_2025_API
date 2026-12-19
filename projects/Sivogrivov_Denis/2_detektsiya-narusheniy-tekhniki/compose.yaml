@@ -1,0 +1,76 @@
+name: safety_detection
+x-app: &app
+  image: safety-detection:local
+  build:
+    context: .
+    args:
+      INSTALL_ULTRALYTICS: ${INSTALL_ULTRALYTICS:-0}
+  environment: &env
+    KAFKA_BOOTSTRAP: kafka:9092
+    PG_DSN: postgresql://safety:demo_password@postgres:5432/safety
+    MINIO_ENDPOINT: minio:9000
+    MINIO_ROOT_USER: demoaccess
+    MINIO_ROOT_PASSWORD: demo_password
+    DETECTOR: ${DETECTOR:-grid}
+    YOLO_WEIGHTS: ${YOLO_WEIGHTS:-artifacts/best.pt}
+  depends_on:
+    kafka-init: {condition: service_completed_successfully}
+    postgres: {condition: service_healthy}
+    minio: {condition: service_started}
+  restart: on-failure
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes: [kafka_data:/var/lib/kafka/data]
+  kafka-init:
+    image: apache/kafka:3.9.1
+    depends_on: [kafka]
+    entrypoint: ["/bin/bash","-ec"]
+    command: ['until /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list; do sleep 3; done; for t in safety.frames safety.detections safety.dlq; do /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic $$t --partitions 1 --replication-factor 1 --config retention.ms=86400000; done']
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_DB: safety, POSTGRES_USER: safety, POSTGRES_PASSWORD: demo_password}
+    volumes: [pg_data:/var/lib/postgresql/data, './sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro']
+    healthcheck: {test: ['CMD-SHELL','pg_isready -U safety -d safety'], interval: 5s, timeout: 5s, retries: 20}
+  minio:
+    image: ghcr.io/coollabsio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data --console-address ':9001'
+    environment: {MINIO_ROOT_USER: demoaccess, MINIO_ROOT_PASSWORD: demo_password}
+    volumes: [minio_data:/data]
+    ports: ['127.0.0.1:9001:9001']
+  api:
+    <<: *app
+    ports: ['127.0.0.1:8001:8000']
+  detect:
+    <<: *app
+    command: python -m app.worker
+    environment: {<<: *env, ROLE: detect}
+  incident:
+    <<: *app
+    command: python -m app.worker
+    environment: {<<: *env, ROLE: incident}
+  grafana:
+    image: grafana/grafana:11.6.0
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment: {GF_SECURITY_ADMIN_USER: admin, GF_SECURITY_ADMIN_PASSWORD: demo_admin, GF_USERS_ALLOW_SIGN_UP: 'false'}
+    ports: ['127.0.0.1:3000:3000']
+    volumes: [grafana_data:/var/lib/grafana, './grafana/provisioning:/etc/grafana/provisioning:ro', './grafana/dashboards:/var/lib/grafana/dashboards:ro']
+volumes:
+  kafka_data: {}
+  pg_data: {}
+  minio_data: {}
+  grafana_data: {}

@@ -1,0 +1,57 @@
+INFO:     Started server process [945]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+INFO:     127.0.0.1:34406 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50942 - "GET /analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=a13c389f-a289-458c-8328-173aa195bba4 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=0f250209-01f6-4331-bd5b-027e06e4d37a HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=c86089bc-a0f4-4c0c-a6d7-7afabfd21a15 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=eb028dd2-8510-454a-bb73-9c2f666875ad HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=60647dcd-6abb-4f8c-8ca9-95a3983c97dc HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=73f1b89b-0cde-4c9e-ac68-078e6f965c64 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=07e2cf52-9273-4386-a08d-f62fce481bf9 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=c58e4115-462a-4082-8cb9-8388fdf1aad4 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=86038f08-24d6-41db-8992-bb4a3393fe1b HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=c6eadb8c-986c-4312-99fe-4173feb4f67f HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=b3a0d041-6c6b-40b2-8f1a-fbbeb3aa754e HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=be3a9db1-ac4e-4761-bcd1-9c86bdb08e01 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=58caf66a-e915-4ebf-b4b1-28cdbe589aeb HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=dabca670-4532-4244-a498-f34813c67318 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=1535b85f-5cc8-4541-b775-d8541f4f2919 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=8a4b180d-3721-4e25-ab9d-de5c93e8fc81 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=d52a8f0c-04f7-467f-adb5-74758824cf3c HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=4c0e3499-3de9-4de3-9cae-10302d475be3 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=5c8f148e-c49b-4363-a12e-723bad813972 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "POST /frames?camera=demo&frame_id=636d076a-372e-4dce-b1ee-902be0e0464d HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50942 - "GET /analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50944 - "GET /incidents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50958 - "GET /analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50972 - "GET /evidence/636d076a-372e-4dce-b1ee-902be0e0464d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50982 - "GET /evidence/5c8f148e-c49b-4363-a12e-723bad813972 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50986 - "GET /evidence/4c0e3499-3de9-4de3-9cae-10302d475be3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50994 - "GET /evidence/d52a8f0c-04f7-467f-adb5-74758824cf3c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51010 - "GET /evidence/8a4b180d-3721-4e25-ab9d-de5c93e8fc81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51014 - "GET /evidence/1535b85f-5cc8-4541-b775-d8541f4f2919 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51016 - "GET /evidence/dabca670-4532-4244-a498-f34813c67318 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51026 - "GET /evidence/58caf66a-e915-4ebf-b4b1-28cdbe589aeb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51038 - "GET /evidence/be3a9db1-ac4e-4761-bcd1-9c86bdb08e01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51050 - "GET /evidence/b3a0d041-6c6b-40b2-8f1a-fbbeb3aa754e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51058 - "GET /evidence/c6eadb8c-986c-4312-99fe-4173feb4f67f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51062 - "GET /evidence/86038f08-24d6-41db-8992-bb4a3393fe1b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51066 - "GET /evidence/c58e4115-462a-4082-8cb9-8388fdf1aad4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51072 - "GET /evidence/07e2cf52-9273-4386-a08d-f62fce481bf9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51076 - "GET /evidence/73f1b89b-0cde-4c9e-ac68-078e6f965c64 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51080 - "GET /evidence/60647dcd-6abb-4f8c-8ca9-95a3983c97dc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51088 - "GET /evidence/eb028dd2-8510-454a-bb73-9c2f666875ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51100 - "GET /evidence/c86089bc-a0f4-4c0c-a6d7-7afabfd21a15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51116 - "GET /evidence/0f250209-01f6-4331-bd5b-027e06e4d37a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51120 - "GET /evidence/a13c389f-a289-458c-8328-173aa195bba4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51134 - "GET /evidence/c6eadb8c-986c-4312-99fe-4173feb4f67f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51142 - "GET /evidence/1535b85f-5cc8-4541-b775-d8541f4f2919 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51158 - "GET /evidence/636d076a-372e-4dce-b1ee-902be0e0464d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51174 - "GET /dashboard HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [945]

@@ -1,0 +1,148 @@
+{
+  "title": "Промышленная безопасность",
+  "uid": "safety",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Кадры",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "safety-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS value FROM frames",
+          "datasource": {
+            "type": "postgres",
+            "uid": "safety-pg"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Инциденты",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "safety-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS value FROM incidents",
+          "datasource": {
+            "type": "postgres",
+            "uid": "safety-pg"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Нет каски",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "safety-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS value FROM incidents WHERE kind='NO_HELMET'",
+          "datasource": {
+            "type": "postgres",
+            "uid": "safety-pg"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Нет жилета",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "safety-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS value FROM incidents WHERE kind='NO_VEST'",
+          "datasource": {
+            "type": "postgres",
+            "uid": "safety-pg"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Опасная зона",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "safety-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 5,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS value FROM incidents WHERE kind='DANGER_ZONE'",
+          "datasource": {
+            "type": "postgres",
+            "uid": "safety-pg"
+          }
+        }
+      ]
+    }
+  ],
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  }
+}

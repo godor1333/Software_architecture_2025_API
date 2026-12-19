@@ -1,0 +1,243 @@
+{
+  "analytics": {
+    "frames": 20,
+    "incidents": 15,
+    "by_kind": {
+      "NO_HELMET": 5,
+      "NO_VEST": 5,
+      "DANGER_ZONE": 5
+    }
+  },
+  "frames": [
+    {
+      "frame_id": "636d076a-372e-4dce-b1ee-902be0e0464d",
+      "camera": "demo",
+      "ts": 1797176713.357174,
+      "inference_ms": 1.0,
+      "incidents": [
+        {
+          "id": "9fa1f4ce-617c-5929-9b94-0177177eef37",
+          "kind": "DANGER_ZONE",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "5c8f148e-c49b-4363-a12e-723bad813972",
+      "camera": "demo",
+      "ts": 1797176713.352638,
+      "inference_ms": 0.87,
+      "incidents": [
+        {
+          "id": "0bc77af5-455b-53f4-adb9-4b7f155b7e67",
+          "kind": "DANGER_ZONE",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "4c0e3499-3de9-4de3-9cae-10302d475be3",
+      "camera": "demo",
+      "ts": 1797176713.3481574,
+      "inference_ms": 1.1,
+      "incidents": [
+        {
+          "id": "ce97ac84-0767-5bdd-b9e1-69b686e472ef",
+          "kind": "DANGER_ZONE",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "d52a8f0c-04f7-467f-adb5-74758824cf3c",
+      "camera": "demo",
+      "ts": 1797176713.3432443,
+      "inference_ms": 0.97,
+      "incidents": [
+        {
+          "id": "456f1cf7-f139-5514-ac64-6cf9b059e770",
+          "kind": "DANGER_ZONE",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "8a4b180d-3721-4e25-ab9d-de5c93e8fc81",
+      "camera": "demo",
+      "ts": 1797176713.33866,
+      "inference_ms": 0.86,
+      "incidents": [
+        {
+          "id": "bde99702-a71b-509d-8db3-e17e1edd02c9",
+          "kind": "DANGER_ZONE",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "1535b85f-5cc8-4541-b775-d8541f4f2919",
+      "camera": "demo",
+      "ts": 1797176713.3337903,
+      "inference_ms": 1.08,
+      "incidents": [
+        {
+          "id": "5c43d1ff-583c-55e6-992c-c908bce537f7",
+          "kind": "NO_VEST",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "dabca670-4532-4244-a498-f34813c67318",
+      "camera": "demo",
+      "ts": 1797176713.3287308,
+      "inference_ms": 1.24,
+      "incidents": [
+        {
+          "id": "a17e87dc-1106-579e-bec6-d522b46f9fba",
+          "kind": "NO_VEST",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "58caf66a-e915-4ebf-b4b1-28cdbe589aeb",
+      "camera": "demo",
+      "ts": 1797176713.323767,
+      "inference_ms": 0.93,
+      "incidents": [
+        {
+          "id": "8c1cf17f-42c0-5e80-a08c-10f1a5e4b177",
+          "kind": "NO_VEST",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "be3a9db1-ac4e-4761-bcd1-9c86bdb08e01",
+      "camera": "demo",
+      "ts": 1797176713.3185332,
+      "inference_ms": 1.39,
+      "incidents": [
+        {
+          "id": "e2da0925-ac33-5542-a29f-246357a98d3c",
+          "kind": "NO_VEST",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "b3a0d041-6c6b-40b2-8f1a-fbbeb3aa754e",
+      "camera": "demo",
+      "ts": 1797176713.312354,
+      "inference_ms": 1.91,
+      "incidents": [
+        {
+          "id": "e25a5b7d-fc9e-58cb-8565-c6881ecd803d",
+          "kind": "NO_VEST",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "c6eadb8c-986c-4312-99fe-4173feb4f67f",
+      "camera": "demo",
+      "ts": 1797176713.306185,
+      "inference_ms": 1.63,
+      "incidents": [
+        {
+          "id": "f03ed58f-1be2-58e7-8126-2ccd96bd4c1a",
+          "kind": "NO_HELMET",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "86038f08-24d6-41db-8992-bb4a3393fe1b",
+      "camera": "demo",
+      "ts": 1797176713.2992759,
+      "inference_ms": 1.27,
+      "incidents": [
+        {
+          "id": "b0eef174-bfe3-52dc-a860-b7f75413afc5",
+          "kind": "NO_HELMET",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "c58e4115-462a-4082-8cb9-8388fdf1aad4",
+      "camera": "demo",
+      "ts": 1797176713.2936072,
+      "inference_ms": 1.3,
+      "incidents": [
+        {
+          "id": "4ea78ecc-0360-5681-b7b1-4be8b9c91c5e",
+          "kind": "NO_HELMET",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "07e2cf52-9273-4386-a08d-f62fce481bf9",
+      "camera": "demo",
+      "ts": 1797176713.28774,
+      "inference_ms": 1.17,
+      "incidents": [
+        {
+          "id": "45c444f3-1a3c-51b2-832b-bb2a1402fafc",
+          "kind": "NO_HELMET",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "73f1b89b-0cde-4c9e-ac68-078e6f965c64",
+      "camera": "demo",
+      "ts": 1797176713.2815661,
+      "inference_ms": 1.62,
+      "incidents": [
+        {
+          "id": "79bdb182-9200-5324-8607-8c78c3e90d28",
+          "kind": "NO_HELMET",
+          "person_index": 0
+        }
+      ]
+    },
+    {
+      "frame_id": "60647dcd-6abb-4f8c-8ca9-95a3983c97dc",
+      "camera": "demo",
+      "ts": 1797176713.2743003,
+      "inference_ms": 1.64,
+      "incidents": []
+    },
+    {
+      "frame_id": "eb028dd2-8510-454a-bb73-9c2f666875ad",
+      "camera": "demo",
+      "ts": 1797176713.2693582,
+      "inference_ms": 1.12,
+      "incidents": []
+    },
+    {
+      "frame_id": "c86089bc-a0f4-4c0c-a6d7-7afabfd21a15",
+      "camera": "demo",
+      "ts": 1797176713.2624307,
+      "inference_ms": 2.31,
+      "incidents": []
+    },
+    {
+      "frame_id": "0f250209-01f6-4331-bd5b-027e06e4d37a",
+      "camera": "demo",
+      "ts": 1797176713.2540967,
+      "inference_ms": 1.63,
+      "incidents": []
+    },
+    {
+      "frame_id": "a13c389f-a289-458c-8328-173aa195bba4",
+      "camera": "demo",
+      "ts": 1797176713.2404222,
+      "inference_ms": 6.6,
+      "incidents": []
+    }
+  ]
+}

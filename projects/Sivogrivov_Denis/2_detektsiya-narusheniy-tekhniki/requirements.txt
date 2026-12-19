@@ -1,0 +1,9 @@
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+fastapi==0.115.12
+uvicorn==0.34.2
+httpx==0.28.1
+kafka-python==2.2.15
+psycopg[binary]==3.2.9
+minio==7.2.15
+pytest==8.3.5
