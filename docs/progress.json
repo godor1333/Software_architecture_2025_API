@@ -3,8 +3,8 @@
   "repo": "godor1333/Software_architecture_2025_API",
   "repo_url": "https://github.com/godor1333/Software_architecture_2025_API",
   "site_url": "https://godor1333.github.io/Software_architecture_2025_API/",
-  "updated_at": "2026-12-19T11:39:45+03:00",
-  "done": 26,
+  "updated_at": "2026-12-19T11:40:46+03:00",
+  "done": 28,
   "total": 40,
   "report_checklist": [
     "Цель и проблема проекта",
@@ -621,7 +621,7 @@
       "name": "Лиля Тютерева",
       "slug": "Tyutereva_Lilya",
       "path": "projects/Tyutereva_Lilya",
-      "done": 3,
+      "done": 5,
       "total": 5,
       "projects": [
         {
@@ -716,13 +716,13 @@
           ],
           "path": "projects/Tyutereva_Lilya/3_llm-assistent-po-tekhnicheskoy",
           "url": "https://github.com/godor1333/Software_architecture_2025_API/tree/main/projects/Tyutereva_Lilya/3_llm-assistent-po-tekhnicheskoy",
-          "done": false,
-          "files": 0,
-          "submitted_at": "",
-          "pr": null,
-          "pr_url": "",
-          "by": "",
-          "by_login": false
+          "done": true,
+          "files": 35,
+          "submitted_at": "2026-12-19T08:39:38Z",
+          "pr": 26,
+          "pr_url": "https://github.com/godor1333/Software_architecture_2025_API/pull/26",
+          "by": "Lil1aTiu",
+          "by_login": true
         },
         {
           "n": 4,
@@ -748,13 +748,13 @@
           ],
           "path": "projects/Tyutereva_Lilya/4_summarizatsiya-nauchnykh-statey",
           "url": "https://github.com/godor1333/Software_architecture_2025_API/tree/main/projects/Tyutereva_Lilya/4_summarizatsiya-nauchnykh-statey",
-          "done": false,
-          "files": 0,
-          "submitted_at": "",
-          "pr": null,
-          "pr_url": "",
-          "by": "",
-          "by_login": false
+          "done": true,
+          "files": 35,
+          "submitted_at": "2026-12-19T08:39:57Z",
+          "pr": 27,
+          "pr_url": "https://github.com/godor1333/Software_architecture_2025_API/pull/27",
+          "by": "Lil1aTiu",
+          "by_login": true
         },
         {
           "n": 5,
